@@ -1143,7 +1143,6 @@ kp.addEventListener('pointerdown',e=>e.preventDefault());document.addEventListen
 kp.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b||!tgt)return;e.preventDefault();e.stopPropagation();const k=b.dataset.k,i=tgt;if(k==='done'){i.blur();hide();return}let v=fresh?'':String(i.value||'');fresh=false;if(k==='⌫')v=v.slice(0,-1);else if(k==='.'){if(!v.includes('.'))v=(v||'0')+'.'}else v=(v==='0'?'':v)+k;i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}))});
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.qname,.qrow')){const a=document.activeElement;if(a&&a.classList&&a.classList.contains('qs'))a.blur()}},true);
 })();
-setInterval(()=>{add('hb',(++hb)+' fr:'+fr+' sy:'+Math.round(scrollY));fr=0},4000);add('boot','v304');
-setInterval(async()=>{if(!dirty)return;dirty=0;try{const db=await window.claude.use('db');if(db)await db.doc('days/diag').set({b:'v304',at:Date.now(),L:L.slice()})}catch(_){}},6000)})();
+
 </script></body>
 </html>
