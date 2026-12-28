@@ -1,0 +1,1 @@
+(function(){function tag(){document.querySelectorAll('.plist').forEach(L=>{let c='';[...L.children].forEach(e=>{if(e.classList.contains('pgh')){c=(e.className.match(/\bc([PCFSX])\b/)||[])[1]||''}else if(c)e.dataset.c=c})})}new MutationObserver(tag).observe(document.body,{childList:true,subtree:true});tag()})();

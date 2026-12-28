@@ -1,0 +1,1 @@
+document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.matches&&t.matches('.qin,.pedit input,#wtin,.cf[type=number]')){setTimeout(()=>{try{t.select()}catch(_){}},0)}});
