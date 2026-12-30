@@ -28,7 +28,7 @@ if(t==='sweet'){if(!has(k)||S().isSpecialDay(k))return null;const c=sweet(k);ret
 if(t==='sleep')return h.sleep?[+h.sleep>=6?'yes':'down',SL[h.sleep]+'h']:null;
 if(t==='crave'){const c=crv(k);return c.length?['yes',c.length>1?'both':c[0]]:h.crave?['no','none']:null}
 if(t==='period')return per.map.has(k)?['yes','day '+per.map.get(k)]:per.ov.has(k)?['ov','ovul.']:per.fe.has(k)?['fe','']:null;
-if(t==='poop')return h.bm?h.bm==='0'?['no','none']:['yes',h.bm==='2'?'2+':'once']:null;
+if(t==='poop')return h.bm?h.bm==='0'?['no','none']:['yes',h.bme?h.bme==='hard'?'hard':'soft':'went']:null;
 if(t==='mood'){const m=h.mood||[],l=m.find(x=>LOW[x])||m[0];return l?['yes',l==='energetic'?'energy':LOW[l]||l]:null}
 if(t==='move'){const p=(h.ptx||(h.pt?[h.pt]:[])).filter(x=>x!=='none'),k10=h.steps==='y';return p.length||k10?['yes',k10?'10k':{run:'run',circuit:'cardio',str:'lift'}[p[0]]||p[0]]:null}
 return null}
@@ -51,7 +51,7 @@ if(has(SEL))R.push(['food',c!=null?vs(c,1730):'Ate out']);if(c!=null)R.push(['sw
 if(h.sleep)R.push(['sleep',SL[h.sleep]+' h']);
 const cr=[crv(SEL).join(' + '),h.craveLv==='2'?'strong':'',{2:'hungry',3:'starving'}[h.hunger]||''].filter(Boolean).join(' · ');if(cr)R.push(['crave',cr]);
 if(per.map.has(SEL))R.push(['period','Day '+per.map.get(SEL)]);
-if(h.bm)R.push(['poop',h.bm==='0'?'None':h.bm==='2'?'2 or more times':'Once']);
+if(h.bm)R.push(['poop',h.bm==='0'?'None':(h.bm==='2'?'2 or more times':'Once')+(h.bme?h.bme==='hard'?', hard':', soft':'')]);
 const mo=(h.mood||[]).map(x=>MO[x]||x).join(' ');if(mo)R.push(['mood',mo]);
 const mv=pt.concat(h.steps==='y'?['10k+ steps']:[]).join(' · ');if(mv)R.push(['move',mv]);
 return `<div class="cdet"><div class="cdh"><b>${D(SEL).toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'})}</b><button class="cgo" data-cgo="${SEL}">Open day</button></div>${R.map(([t,x])=>`<div class="kv"><span>${seal(t)}${TOP.find(a=>a[0]===t)[1]}</span><b>${x}</b></div>`).join('')||'<p class="nt">Nothing logged</p>'}</div>`}
@@ -88,7 +88,7 @@ sleep(){const n=L14.filter(k=>H(k).sleep),g=n.filter(k=>+H(k).sleep<6).length;re
 crave(){const n=L14.filter(k=>crv(k).length),c=t=>n.filter(k=>crv(k).includes(t)).length,hg=L14.filter(k=>['2','3'].includes(H(k).hunger)).length;return [D14,kv('Days you craved sweets',dy(c('sweet')))+kv('Days you craved salty food',dy(c('salty')))+kv('Days you were hungry',dy(hg))+gap(k=>crv(k).length,k=>!crv(k).length&&(H(k).crave||[]).length,'On craving days, you eat')]},
 period(){const P=per.P,l=P[P.length-1];if(!l)return ['',''];const on=!l.ended&&diff(l.e,tk)<=1,since=diff(l.s,tk)+1,len=p=>diff(p.s,p.e)+1;
 return [on?`Day ${since} of your period`:`Last period ended ${md(l.e)}`,hd('Your periods')+P.slice(-6).reverse().map(p=>kv(md(p.s)+' to '+(p.ended?md(p.e):'now'),dy(len(p)))).join('')+(P.length>1?kv('From one start to the next',diff(P[P.length-2].s,l.s)+' days'):'')+hd('Ovulation, only an estimate')+kv('Last one','around '+md(add(l.s,-14)))+kv('Next one','around '+md(per.next))+'<p class="nt">Your cycle is irregular.<br>These dates can be off by weeks.<br>Don’t use them for birth control.</p>']},
-poop(){const n=L14.filter(k=>H(k).bm),w=n.filter(k=>H(k).bm!=='0'),h=w.filter(k=>H(k).bme==='hard').length,went=k=>H(k).bm&&H(k).bm!=='0',f=dn.slice(-14);return [D14,n.length?kv('Days you went',of(w.length,n.length))+kv('Days it was hard',of(h,w.length))+(f.length?kv('Fiber, average per day',Math.round(f.reduce((x,k)=>x+S().fiberOf(S().days[k]),0)/f.length)+' g')+kv('Fiber goal per day','25 g'):''):'']},
+poop(){const n=L14.filter(k=>H(k).bm),w=n.filter(k=>H(k).bm!=='0'),h=w.filter(k=>H(k).bme==='hard').length,went=k=>H(k).bm&&H(k).bm!=='0',f=dn.slice(-14);return [D14,n.length?kv('Days you went',of(w.length,n.length))+kv('Days it was hard',dy(h))+kv('Days it was soft',dy(w.filter(k=>H(k).bme==='easy').length))+(f.length?kv('Fiber, average per day',Math.round(f.reduce((x,k)=>x+S().fiberOf(S().days[k]),0)/f.length)+' g')+kv('Fiber goal per day','25 g'):''):'']},
 mood(){const c={},MO=moods();L14.forEach(k=>(H(k).mood||[]).forEach(x=>c[x]=(c[x]||0)+1));L14.forEach(k=>{if('23'.includes(H(k).stress||'x')&&!(H(k).mood||[]).includes('stressed'))c.stressed=(c.stressed||0)+1});const T=Object.entries(c).sort((a,b)=>b[1]-a[1]),sh=L14.filter(k=>(H(k).mood||[]).some(x=>LOW[x]||x==='sleepy')),q=sh.filter(k=>H(k).sleep&&+H(k).sleep<6).length;return [D14,T.map(([m,n])=>kv('Days you felt '+(MO[m]||m).toLowerCase(),dy(n))).join('')+(q?kv('Low or sleepy days after a short night',of(q,sh.length)):'')]},
 move(){const n=L14.filter(k=>H(k).pt),p=n.filter(k=>H(k).pt!=='none').length,y=L14.filter(k=>H(k).steps==='y').length;return [D14,kv('Days you worked out',dy(p))+kv('Days you walked 10,000 steps',dy(y))+gap(k=>H(k).pt&&H(k).pt!=='none',k=>H(k).pt==='none','On workout days, you eat')]}};
 $('topics').innerHTML=V==='week'?`<div class="card7"><h3 class="ct">One thing to work on</h3><div class="tp sm">${seal('sweet','')}<div><b>Sweets</b><small>200 cal or less a day</small></div></div><p class="do">${ln(DO.sweet)}</p></div>`:(()=>{const n=TOP.find(t=>t[0]===ON)[1].toLowerCase(),[a,d]=X[ON]();return `<div class="card7"><div class="tp th">${seal(ON,'')}<div><h3 class="ct">Your ${n}</h3>${a?`<small>${a}</small>`:''}</div></div>${d||'<p class="nt">Nothing logged yet.</p>'}${hd('Try this')}${study(ON)}</div>`})()}
