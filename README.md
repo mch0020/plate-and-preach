@@ -18,3 +18,5 @@ Personal calorie and portion tracker. Static site on GitHub Pages; data in Supab
 Every icon is a hand-drawn SVG in `icons/d` (foods) and `icons/s` (topic seals). They are cached on the phone once by `sw.js`.
 To add one: draw it in `tools/icons/*.py`, run `python3 tools/icons/build.py`, and add `name:label` to `DL` in `js/03-app.js`. If you change an existing drawing, bump `IC` in `sw.js`.
 Foods without a chosen icon get one from their name (`DR` in `js/03-app.js`).
+
+Look: `css/label.css` loads last and sets the printed-label style. Single-piece food drawings are in `tools/icons/d.py`; the plate repeats them by the count eaten (`pieces()` in `js/03-app.js`).

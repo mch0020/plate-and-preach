@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#fdf6ef"><link rel="apple-touch-icon" href="app-192.png">
+<head><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#f1f0eb"><link rel="apple-touch-icon" href="app-192.png">
 <script src="supabase.js"></script>
 <link rel="stylesheet" href="css/base.css">
 <script src="js/01-auth-sync.js"></script>
@@ -17,7 +17,7 @@
 
 <div class="wrap">
 <section class="streak" aria-label="Streak"><div class="n" id="sn">0</div><div><div class="t" id="st">days in a row on plan</div><div class="s" id="ss"></div></div></section>
-<div class="brand"><img src="app-192.png" alt="" style="width:40px;height:40px;border-radius:10px;flex:none"><div><b>RegulATE</b><span id="greet" style="display:block;font-size:12px;color:var(--mute)"></span><span id="brst"></span></div></div>
+<div class="brand"><div class="bt"><b>RegulATE</b><span id="greet"></span></div><div class="bno"><small>Days<br>on plan</small><i id="bn">000</i></div><span id="brst"></span></div>
 <div class="day"><button id="prev" aria-label="Previous day">‹</button><b id="dlabel"></b><button id="next" aria-label="Next day">›</button></div><div id="cbar" class="cbar"></div><div id="fullck"></div><div id="dayplate"></div>
 </div>
 
@@ -60,9 +60,9 @@
 </dialog>
 
 <script src="js/03-app.js"></script>
-<div class="themes"><button class="thb" data-th="bapsang" style="font-family:Sometype Mono"><i style="background:linear-gradient(135deg,#b5473a 50%,#9fb7a0 50%)"></i>Bapsang</button><button class="thb" data-th="hanji" style="font-family:Courier Prime"><i style="background:linear-gradient(135deg,#2b2a28 50%,#e6dcc4 50%)"></i>Hanji</button><button class="thb" data-th="celadon" style="font-family:IBM Plex Mono"><i style="background:#5f9e93"></i>Celadon</button></div><div class="credit"></div>
+<div class="themes"><button class="thb" data-th="bapsang" style="font-family:Sometype Mono"><i style="background:linear-gradient(135deg,#b5473a 50%,#9fb7a0 50%)"></i>Bapsang</button><button class="thb" data-th="hanji" style="font-family:Courier Prime"><i style="background:linear-gradient(135deg,#2b2a28 50%,#e6dcc4 50%)"></i>Hanji</button><button class="thb" data-th="celadon" style="font-family:IBM Plex Mono"><i style="background:#5f9e93"></i>Celadon</button></div><svg class="stamp" viewBox="0 0 100 100" aria-hidden="true"><path id="rg" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1 -74 0" fill="none"/><text font-family="Sometype Mono,monospace" font-size="10.5" letter-spacing="2.6" fill="#1b1a18"><textPath href="#rg">EAT WELL · REST WELL · </textPath></text><g fill="none" stroke="#1b1a18" stroke-width="1.6" stroke-linecap="round"><path d="M50 68V36M50 60c-8 0-11-4-12-9 8 0 12 3 12 9zM50 54c8 0 11-4 12-9-8 0-12 3-12 9zM50 46c-6 0-9-3-10-8 7 0 10 3 10 8zM50 40c5-1 7-4 7-9-5 1-7 4-7 9z"/></g></svg><div class="credit"></div>
 <script src="js/04-plate-tags.js"></script><script src="js/05-edit-logged.js"></script><script src="js/06-themes.js"></script><script src="js/07-icon-upload.js"></script><script src="js/08-select-on-focus.js"></script><script src="js/09-eating-tips.js"></script><script src="js/10-my-foods.js"></script><script src="js/11-icon-picker.js"></script>
-<script src="js/12-search-screen.js"></script><link rel="stylesheet" href="css/late.css"><link rel="stylesheet" href="css/chic.css">
+<script src="js/12-search-screen.js"></script><link rel="stylesheet" href="css/late.css"><link rel="stylesheet" href="css/chic.css"><link rel="stylesheet" href="css/label.css">
 <script src="js/13-food-lookup.js"></script><script src="js/15-calendar.js" defer></script>
 <script src="js/14-reminders.js"></script></body>
 </html>
