@@ -1,24 +1,24 @@
-@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/instrument-serif-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/instrument-serif-latin-400-italic.woff2) format('woff2')}
-html[data-theme=bapsang]{--bg:#f6f4ef;--card:#fffefb;--ink:#1d1f26;--mute:#7b7d86;--line:#e7e4dd;--soft:#f1efe9;--go:#34507a;--btn:#eef0f4;--btnb:#c9d0dc;--band:#eef0f4;--chip:#f2f3f6;--soft2:#faf9f6;--bandl:#cdd4df;--sel:#edf0f6;--sel2:#d6dde9;--bad:#b4553f;--serif:"Instrument Serif","Cormorant Garamond",Georgia,serif}
+
+html[data-theme=bapsang]{--bg:#f6f4ef;--card:#fffefb;--ink:#1d1f26;--mute:#7b7d86;--line:#e7e4dd;--soft:#f1efe9;--go:#34507a;--btn:#eef0f4;--btnb:#c9d0dc;--band:#eef0f4;--chip:#f2f3f6;--soft2:#faf9f6;--bandl:#cdd4df;--sel:#edf0f6;--sel2:#d6dde9;--bad:#b4553f;--serif:"Sometype Mono",ui-monospace,monospace}
 body{font-size:13.5px;letter-spacing:0}
 .card,.meal,.wcard,.cbar,.hab,.dpw,.wt>div,#cbar{box-shadow:none!important;border:1px solid var(--line)!important;border-radius:18px!important;background:var(--card)!important}
-.brand b{font-family:var(--serif);font-weight:400;font-size:26px;letter-spacing:.01em}
-#dlabel{font-family:var(--serif);font-weight:400;font-size:21px}
-.cb1 b,.w2main b,.cbg b,.brand b,#dlabel,.mht b,h2,#ins .rp>b,#ins .in>b,.rbig{font-synthesis:none}.cb1 b{font-family:var(--serif);font-weight:400;font-size:46px;line-height:1;letter-spacing:-.01em}
-.w2main b{font-family:var(--serif);font-weight:400;font-size:50px;line-height:1}
-.cbg b{font-family:var(--serif);font-weight:400;font-size:24px}
+.brand b{font-family:var(--serif);font-weight:500;font-size:19px;letter-spacing:.02em}
+#dlabel{font-family:var(--serif);font-weight:500;font-size:15px;letter-spacing:.02em}
+.cb1 b,.w2main b,.cbg b,.brand b,#dlabel,.mht b,h2,#ins .rp>b,#ins .in>b,.rbig{font-synthesis:none}.cb1 b{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1;letter-spacing:-.04em}
+.w2main b{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1;letter-spacing:-.04em}
+.cbg b{font-family:var(--serif);font-weight:500;font-size:18px}
 .cbg span{text-transform:uppercase;letter-spacing:.08em;font-size:9.5px}
 .mht b,h2,.wcard>b,.w2 b:first-child{font-family:var(--serif)!important;font-weight:400!important}
-.mht b{font-size:26px!important}
-h2{font-size:30px!important;margin:34px 0 12px!important;letter-spacing:.005em}
-#ins .rp>b,#ins .in>b{font-family:var(--serif);font-weight:400;font-size:21px;display:block;margin-bottom:2px}
-.rbig{font-family:var(--serif)!important;font-weight:400!important;font-size:24px!important}
+.mht b{font-size:20px!important;font-weight:500!important;letter-spacing:-.01em}
+h2{font-size:22px!important;margin:34px 0 12px!important;letter-spacing:-.01em}
+#ins .rp>b,#ins .in>b{font-family:var(--serif);font-weight:500;font-size:16px;display:block;margin-bottom:2px}
+.rbig{font-family:var(--serif)!important;font-weight:500!important;font-size:19px!important}
 .hrow>span{text-transform:uppercase;letter-spacing:.07em;font-size:9.5px!important;color:var(--mute)}
 .hab .chips button,.chips button{background:transparent!important;border:1px solid var(--line)!important;border-radius:999px!important;color:var(--ink)!important;font-weight:500!important}
 .chips button[aria-pressed=true]{background:var(--ink)!important;color:#fffefb!important;border-color:var(--ink)!important}
 .pli{border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;padding:8px 2px!important}
 .rtab td{border-top-color:var(--line)}
 #prev,#next{background:transparent!important;border:1px solid var(--line)!important}
-.w2lab{font-family:var(--serif)!important;font-weight:400!important;font-size:26px!important;font-synthesis:none}
-html body section.wrap>h2,html body .wrap h2{font-family:var(--serif)!important;font-weight:400!important;font-size:30px!important;font-synthesis:none}
+.w2lab{font-family:var(--serif)!important;font-weight:500!important;font-size:20px!important}
+html body section.wrap>h2,html body .wrap h2{font-family:var(--serif)!important;font-size:22px!important;font-weight:500!important;letter-spacing:-.01em}
 .rtab .up,.rtab td small.up,.rtab td.up{color:var(--bad)!important}
