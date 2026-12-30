@@ -28,7 +28,7 @@ if(t==='sweet'){if(!has(k)||S().isSpecialDay(k))return null;const c=sweet(k);ret
 if(t==='sleep')return h.sleep?[+h.sleep>=6?'yes':'down',SL[h.sleep]+'h']:null;
 if(t==='crave'){const c=crv(k);return c.length?['yes',c.length>1?'both':c[0]]:h.crave?['no','none']:null}
 if(t==='period')return per.map.has(k)?['yes','day '+per.map.get(k)]:per.ov.has(k)?['ov','ovul.']:per.fe.has(k)?['fe','']:null;
-if(t==='poop')return h.bm?h.bm==='0'?['no','none']:['yes',h.bme||'yes']:null;
+if(t==='poop')return h.bm?h.bm==='0'?['no','none']:['yes',h.bm==='2'?'2+':'once']:null;
 if(t==='mood'){const m=h.mood||[],l=m.find(x=>LOW[x])||m[0];return l?['yes',l==='energetic'?'energy':LOW[l]||l]:null}
 if(t==='move'){const p=(h.ptx||(h.pt?[h.pt]:[])).filter(x=>x!=='none'),k10=h.steps==='y';return p.length||k10?['yes',k10?'10k':{run:'run',circuit:'cardio',str:'lift'}[p[0]]||p[0]]:null}
 return null}
@@ -51,7 +51,7 @@ if(has(SEL))R.push(['food',c!=null?vs(c,1730):'Ate out']);if(c!=null)R.push(['sw
 if(h.sleep)R.push(['sleep',SL[h.sleep]+' h']);
 const cr=[crv(SEL).join(' + '),h.craveLv==='2'?'strong':'',{2:'hungry',3:'starving'}[h.hunger]||''].filter(Boolean).join(' · ');if(cr)R.push(['crave',cr]);
 if(per.map.has(SEL))R.push(['period','Day '+per.map.get(SEL)]);
-if(h.bm)R.push(['poop',h.bm==='0'?'None':h.bme||'Yes']);
+if(h.bm)R.push(['poop',h.bm==='0'?'None':h.bm==='2'?'2 or more times':'Once']);
 const mo=(h.mood||[]).map(x=>MO[x]||x).join(' ');if(mo)R.push(['mood',mo]);
 const mv=pt.concat(h.steps==='y'?['10k+ steps']:[]).join(' · ');if(mv)R.push(['move',mv]);
 return `<div class="cdet"><div class="cdh"><b>${D(SEL).toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'})}</b><button class="cgo" data-cgo="${SEL}">Open day</button></div>${R.map(([t,x])=>`<div class="kv"><span>${seal(t)}${TOP.find(a=>a[0]===t)[1]}</span><b>${x}</b></div>`).join('')||'<p class="nt">Nothing logged</p>'}</div>`}

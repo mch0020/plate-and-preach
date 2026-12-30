@@ -33,9 +33,7 @@ html body .meal .qtog,.cgo,#wtsave,.remcard .remon,.chips button[aria-pressed=tr
 .overbn{border:0!important;color:var(--red);padding:8px 0;font-size:11.5px;line-height:1.6}
 .dqw,.plate.hs .dqw{width:310px!important;height:262px!important;margin:6px auto 0!important;place-items:center start!important}
 .dish.dq{width:250px!important;height:250px!important;margin:0!important;padding:0!important;gap:0!important;filter:drop-shadow(0 6px 10px rgba(60,55,45,.16))!important}
-.utx{height:190px!important}
-.dish.dq .pq.q0{padding:49px 6px 20px 39px!important}.dish.dq .pq.q1{padding:49px 39px 20px 6px!important}.dish.dq .pq.q2{padding:20px 6px 49px 39px!important}.dish.dq .pq.q3{padding:20px 39px 49px 6px!important}
-.dish.dq .pqi{align-content:center!important;gap:1px!important}
+.utx{height:206px!important;right:-2px!important;filter:drop-shadow(0 3px 3px rgba(90,70,40,.18))}
 .dqw .pfc{left:125px!important;border:1px solid var(--line)!important;background:#fbfaf6!important;max-width:210px}
 .pql,.pql.o0,.pql.o1,.pql.o2,.pql.o3{text-transform:uppercase!important;font-size:10px!important;letter-spacing:.1em!important;color:var(--ink)!important}.pql.o0,.pql.o2,.plate.hs .pql.o2{left:0!important}.pql.o1,.pql.o3,.plate.hs .pql.o3{right:52px!important}
 .secn{border-top:var(--rule);padding-top:12px;color:var(--ink);letter-spacing:.1em}.secn.aside{border-top:var(--rule)}.secn span{color:var(--ink)}
@@ -67,13 +65,12 @@ body :is(button,input,select,textarea,.cbg span,.fcard,.mfic,.qed,.ped,.pedit){b
 #calsec{padding-top:0!important}#calsec .calc{border-top:0!important}
 .lg .pt.bad{width:18px!important;height:18px!important;margin:0}.lg .pt.bad svg{width:11px;height:11px}
 .wc .pt0,.wc .pt.fer{margin:11px 0}
-.dish.dq .pq.q0{padding:43px 5px 18px 36px!important}.dish.dq .pq.q1{padding:43px 36px 18px 5px!important}.dish.dq .pq.q2{padding:18px 5px 43px 36px!important}.dish.dq .pq.q3{padding:18px 36px 43px 5px!important}
 .icb,.qrow{background:none!important;border-color:var(--line)!important;box-shadow:none!important}.qrow b,.icb b{font-weight:400!important}
 dialog input{letter-spacing:.04em}
 .wc{justify-content:flex-start!important;padding-top:7px;box-sizing:border-box}.wc .pt0{margin:12px 0}.wc .pt.fer{margin:9.5px 0}.wc .pt.bad{margin:1px 0}.wc small{letter-spacing:-.05em!important}
 .wc small{font-size:9px}
 /* plate piles */
-.dish.dq .pqi{gap:2px!important}.cl{position:relative;display:block;flex:none}.dish.dq .cl .pc{position:absolute!important;width:var(--z)!important;height:var(--z)!important;display:block}
+.dish.dq .cl .pc{position:absolute!important;width:var(--z)!important;height:var(--z)!important;display:block}
 /* icon buttons: a matching pair */
 .icacts{display:flex!important;flex-wrap:wrap;gap:8px!important}.icacts .ichd{flex:0 0 100%}
 .icacts .icbtn{flex:1 1 0!important;display:flex!important;align-items:center;justify-content:center;box-sizing:border-box;height:44px!important;min-height:0!important;margin:0!important;padding:0 10px!important;background:none!important;border:1px solid #1b1a18!important;border-radius:0!important;box-shadow:none!important;color:var(--ink)!important;font:inherit;font-size:12px!important;font-weight:400!important;letter-spacing:.1em!important;white-space:nowrap}
@@ -100,3 +97,5 @@ dialog input{letter-spacing:.04em}
 #topics h4{margin:22px 0 8px!important;font-size:12px!important;letter-spacing:.1em}.nt,.do,.overbn,.st p,.pln{text-wrap:pretty}#topics .ib{line-height:1.8;font-size:12px}
 #wt .w2main>span,#wt .w2main>em{display:block!important;margin:8px 0 0!important}
 .plist .pli .pln{word-break:keep-all!important}
+/* food is placed by platePics() inside the inner circle */
+.dish.dq .pq{display:block!important;padding:0!important;width:125px!important;height:125px!important;min-width:0!important}.dish.dq .pqi{display:block!important;position:relative!important;width:125px!important;height:125px!important;padding:0!important;margin:0!important;inset:auto!important;transform:none!important}.cl{position:absolute;display:block}

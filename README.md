@@ -20,3 +20,5 @@ To add one: draw it in `tools/icons/*.py`, run `python3 tools/icons/build.py`, a
 Foods without a chosen icon get one from their name (`DR` in `js/03-app.js`).
 
 Look: `css/label.css` loads last and sets the printed-label style. Single-piece food drawings are in `tools/icons/d.py`; the plate repeats them by the count eaten (`pieces()` in `js/03-app.js`).
+
+The plate, fork and spoon come from `tools/icons/table.py`.
