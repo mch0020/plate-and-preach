@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2b2a28"><link rel="apple-touch-icon" href="app-192.png">
+<head><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#efe9e2"><link rel="apple-touch-icon" href="app-192.png">
 <script src="supabase.js"></script>
 <link rel="stylesheet" href="css/base.css">
 <script src="js/01-auth-sync.js"></script>
@@ -39,19 +39,16 @@
 </section>
 
 <section class="wrap" aria-label="How today went">
-<h2>Today's habits</h2>
+<h2>Check-in</h2>
 <div class="hab" id="hab"></div>
 </section>
 
 <section class="wrap" aria-label="Calendar" id="calsec">
-<h2>Calendar</h2>
 <div class="calc" id="cal"></div>
-<h2>Streaks</h2>
-<div class="calc" id="strk"></div>
+<div id="topics"></div>
 </section>
 
-<section class="wrap" aria-label="Patterns">
-<h2>Your report</h2>
+<section class="wrap" aria-label="Patterns" id="patsec">
 <div class="ins" id="ins"></div>
 <span id="sync" hidden></span>
 </section>

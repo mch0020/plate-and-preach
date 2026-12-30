@@ -1,50 +1,80 @@
-// Calendar (period, fertile, calories, poop) + habit streaks
+// Two tabs (Today / Calendar). One calendar; each topic toggles on or off and has one card.
 (function(){
-const S=()=>window.SSA,D=k=>new Date(k+'T12:00'),add=(k,n)=>{const d=D(k);d.setDate(d.getDate()+n);return S().key(d)},DAY=864e5,diff=(a,b)=>Math.round((D(b)-D(a))/DAY);
-const md=k=>D(k).toLocaleDateString([],{month:'short',day:'numeric'});
-let M=null,SEL=null;
-function H(k){return ((S().days[k]||{}).h)||{}}
-function has(k){const d=S().days[k];return d&&(d.items||[]).length}
-function cycle(){const days=S().days,K=Object.keys(days).filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)).sort();const starts=K.filter(k=>H(k).period==='start');const per=new Map(),lens=[];
-starts.forEach((s,i)=>{let c=s,n=1;per.set(c,1);const lim=starts[i+1]||'9999';for(let j=1;j<12;j++){const nx=add(s,j);if(nx>=lim)break;const p=H(nx).period;if(p==='on'||p==='end'){n=j+1;per.set(nx,n);if(p==='end')break}else if(H(c).period==='end')break;else if(!p&&j>=1&&!K.some(x=>x>nx&&x<lim&&H(x).period==='end'&&diff(nx,x)<8))break;c=nx}lens.push(n)});
-const gaps=[];for(let i=1;i<starts.length;i++){const g=diff(starts[i-1],starts[i]);if(g>=21&&g<=40)gaps.push(g)}
-const cyc=gaps.length?Math.round(gaps.reduce((a,b)=>a+b,0)/gaps.length):28,plen=lens.filter(x=>x>=3).length?Math.round(lens.filter(x=>x>=3).reduce((a,b)=>a+b,0)/lens.filter(x=>x>=3).length):6;
-const pred=new Map(),fert=new Set(),ovu=new Set(),allS=starts.slice();const last=starts[starts.length-1];
-if(last){let s=last;for(let i=0;i<4;i++){s=add(s,cyc);allS.push(s);for(let j=0;j<plen;j++)pred.set(add(s,j),j+1)}}
-allS.forEach(s=>{const o=add(s,-14);ovu.add(o);for(let j=-5;j<=1;j++)if(j)fert.add(add(o,j))});
-return {starts,per,pred,fert,ovu,cyc,plen,guess:!gaps.length,next:last?add(last,cyc):null}}
-function calOf(k){const d=S().days[k];if(!has(k)||S().isSpecialDay(k))return null;return S().dayCal(d)}
-function sweetOf(k){const d=S().days[k];if(!has(k))return null;return Math.round(S().tot(d).S*S().KC.S)}
-const HAB=[
- ['Poop',k=>{const b=H(k).bm;return b==null?null:b!=='0'}],
- ['10k steps',k=>{const v=H(k).steps;return v==null?null:v==='y'}],
- ['7h+ sleep',k=>{const v=H(k).sleep;return v==null?null:['7','8'].includes(v)}],
- ['On plan',k=>{const c=calOf(k);return c==null?null:c<=1755}],
- ['Sweets ≤ 200',k=>{const c=sweetOf(k);return c==null?null:c<=200}],
-];
-function streaks(fn,tk){let cur=0,best=0,bs=null,be=null,run=0,rs=null;const K=Object.keys(S().days).filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)&&k<=tk).sort();if(!K.length)return {cur:0,best:0};let k=K[0];while(k<=tk){const v=fn(k);if(v){if(!run)rs=k;run++;if(run>best){best=run;bs=rs;be=k}}else if(v===false||k<tk){run=0}k=add(k,1)}
-cur=0;k=tk;if(fn(k)!==true)k=add(k,-1);while(fn(k)===true){cur++;k=add(k,-1)}return {cur,best,bs,be}}
-function draw(){const box=document.getElementById('cal');if(!box||!S())return;const tk=S().key(S().today());if(!M){const c=S().cur;M=new Date(c.getFullYear(),c.getMonth(),1,12)}
-const C=cycle(),y=M.getFullYear(),m=M.getMonth(),first=new Date(y,m,1,12),nd=new Date(y,m+1,0).getDate(),off=first.getDay();let cells='';
-for(let i=0;i<off;i++)cells+='<div class="cd e"></div>';
-for(let d=1;d<=nd;d++){const k=S().key(new Date(y,m,d,12)),pn=C.per.get(k),pp=!pn&&k>tk?C.pred.get(k):null,cal=calOf(k),h=H(k),out=S().isSpecialDay(k)&&has(k);
-cells+=`<button class="cd${k===tk?' td':''}${k===SEL?' sel':''}" data-cd="${k}">${pn?`<i class="pb">${pn}</i>`:pp?`<i class="pb pd">${pp}</i>`:''}${C.ovu.has(k)&&!pn?'<i class="ov">✿</i>':C.fert.has(k)&&!pn?'<i class="fe"></i>':''}<b>${d}</b><span class="mk">${cal!=null?`<i class="dc ${cal<=1755?'ok':'ov2'}"></i>`:out?'<i class="dc out"></i>':''}${h.bm&&h.bm!=='0'?'<i class="dp"></i>':''}${(h.crave||[]).some(x=>x!=='none')?'<i class="dcr"></i>':''}</span></button>`}
-const info=C.starts.length?`Cycle ~${C.cyc} days${C.guess?' (a guess: log each period start and end so it can learn your cycle)':''} · period ~${C.plen} days · next period ~${md(C.next)} · ovulation ~${md(add(C.next,-14))}`:'Tap “Started today” under Period to start tracking your cycle.';
-let det='';if(SEL){const h=H(SEL),c=calOf(SEL),sw=sweetOf(SEL),L=[];const SL={4:'under 5h',5:'5–6h',6:'6–7h',7:'7–8h',8:'8h+'};
-if(c!=null)L.push(`<b>${c.toLocaleString()}</b> cal${sw?` · ${sw} sweet cal`:''}`);else if(has(SEL))L.push('Eating-out day');
-if(C.per.get(SEL))L.push('Period day '+C.per.get(SEL));else if(C.pred.get(SEL)&&SEL>tk)L.push('Predicted period');else if(C.ovu.has(SEL))L.push('Predicted ovulation');else if(C.fert.has(SEL))L.push('Predicted fertile window');
-if(h.sleep)L.push('Sleep '+SL[h.sleep]);if(h.steps)L.push(h.steps==='y'?'10k+ steps':'Under 10k steps');
-if((h.mood||[]).length){const MO=[...document.querySelectorAll('button[data-h=mood]')].reduce((a,b)=>(a[b.dataset.v]=b.textContent,a),{});L.push('Mood: '+h.mood.map(x=>MO[x]||x).join(', '))}
-if((h.crave||[]).length)L.push('Cravings: '+h.crave.join(' + ')+(h.craveLv==='2'?' (strong)':h.craveLv==='1'?' (light)':''));
-if(h.bm)L.push(h.bm==='0'?'No poop':'Poop'+(h.bme?' ('+h.bme+')':''));
-det=`<div class="cdet"><div><b>${D(SEL).toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'})}</b><button class="cgo" data-cgo="${SEL}">Open day</button></div>${L.length?L.map(x=>`<p>${x}</p>`).join(''):'<p>Nothing logged.</p>'}</div>`}
-const wk=['S','M','T','W','T','F','S'];
-box.innerHTML=`<div class="cnav"><button data-cm="-1" aria-label="Previous month">‹</button><b>${M.toLocaleDateString([],{month:'long',year:'numeric'})}</b><button data-cm="1" aria-label="Next month">›</button></div><div class="cgrid">${wk.map(w=>`<div class="cw">${w}</div>`).join('')}${cells}</div><div class="clg"><span><i class="pb"></i>Period</span><span><i class="pb pd"></i>Predicted</span><span><i class="fe"></i>Fertile</span><span>✿ Ovulation</span><span><i class="dc ok"></i>On plan</span><span><i class="dc ov2"></i>Over</span><span><i class="dp"></i>Poop</span><span><i class="dcr"></i>Craving</span></div><p class="cinfo">${info}</p>${det}`;
-// streaks
-const s7=[];for(let i=6;i>=0;i--)s7.push(add(tk,-i));
-const st=document.getElementById('strk');if(st)st.innerHTML=`<table class="stab"><tr><th></th>${s7.map(k=>`<th>${'SMTWTFS'[D(k).getDay()]}</th>`).join('')}<th>streak</th></tr>${HAB.map(([n,fn])=>{const r=streaks(fn,tk);let wk8='';const ws=[];for(let w=7;w>=0;w--){let c=0,kn=0;for(let j=0;j<7;j++){const kk=add(tk,-(w*7+j));const v=fn(kk);if(v!=null)kn++;if(v)c++}ws.push([c,kn])}
-return `<tr><td>${n}</td>${s7.map(k=>{const v=fn(k);return `<td><i class="sb ${v===true?'y':v===false?'n':'u'}"></i></td>`}).join('')}<td class="sn">${r.cur?`<b>${r.cur}</b> now`:'–'}<small>best ${r.best}${r.best>1&&r.bs?` · ${md(r.bs)}–${md(r.be)}`:''}</small></td></tr><tr class="sw"><td colspan="9"><span class="w8">${ws.map(([c,kn])=>`<i style="height:${Math.max(2,c/7*22)}px" class="${kn?'':'nd'}" title="${c}/7"></i>`).join('')}</span><small>last 8 weeks</small></td></tr>`}).join('')}</table>`}
-let t=null;const sched=()=>{clearTimeout(t);t=setTimeout(()=>{try{draw()}catch(e){console.error(e)}},60)};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-cm],[data-cd],[data-cgo]');if(!b)return;if(b.dataset.cm){M=new Date(M.getFullYear(),M.getMonth()+ +b.dataset.cm,1,12);draw()}else if(b.dataset.cd){SEL=SEL===b.dataset.cd?null:b.dataset.cd;draw()}else if(b.dataset.cgo){const k=b.dataset.cgo;SEL=null;S().goDay(k)}});
-const go=()=>{const hb=document.getElementById('hab');if(!hb||!S()){setTimeout(go,200);return}new MutationObserver(sched).observe(hb,{childList:true,subtree:true,attributes:true});sched()};go();
+const S=()=>window.SSA,D=k=>new Date(k+'T12:00'),add=(k,n)=>{const d=D(k);d.setDate(d.getDate()+n);return S().key(d)},diff=(a,b)=>Math.round((D(b)-D(a))/864e5);
+const md=k=>D(k).toLocaleDateString([],{month:'short',day:'numeric'}),n0=x=>Math.round(x).toLocaleString(),$=id=>document.getElementById(id);
+const OVER=1790,ISO=/^\d{4}-\d\d-\d\d$/;
+const TOP=[['food','Food'],['sleep','Sleep'],['crave','Cravings'],['period','Period'],['poop','Poop'],['mood','Mood'],['move','Exercise']];
+let M=null,SEL=null,OPEN=null,ON;
+try{ON=new Set(JSON.parse(localStorage.getItem('cal-on'))||['food','period'])}catch(_){ON=new Set(['food','period'])}
+const H=k=>((S().days[k]||{}).h)||{},has=k=>((S().days[k]||{}).items||[]).length>0;
+const cal=k=>has(k)&&!S().isSpecialDay(k)?S().dayCal(S().days[k]):null,sweet=k=>has(k)?Math.round(S().tot(S().days[k]).S*S().KC.S):0;
+const crv=k=>(H(k).crave||[]).filter(x=>x!=='none');
+const SL={4:'<5',5:'5–6',6:'6–7',7:'7–8',8:'8+'};
+const moods=()=>[...document.querySelectorAll('button[data-h=mood]')].reduce((a,b)=>(a[b.dataset.v]=b.textContent,a),{});
+function periods(){const K=Object.keys(S().days).filter(k=>ISO.test(k)&&H(k).period).sort(),P=[];K.forEach(k=>{const p=H(k).period,l=P[P.length-1];if(p==='start'||!l||l.ended||diff(l.e,k)>7)P.push({s:k,e:k,ended:p==='end'});else{l.e=k;if(p==='end')l.ended=true}});const map=new Map();P.forEach(p=>{for(let k=p.s,n=1;k<=p.e;k=add(k,1),n++)map.set(k,n)});return {P,map}}
+// what one topic shows inside a day: [class, word]
+function mark(t,k,per){const h=H(k);
+if(t==='food'){const c=cal(k);return c!=null?[c>OVER?'bad':'good',(c/1000).toFixed(1)+'k']:has(k)?['out','out']:null}
+if(t==='sleep')return h.sleep?[+h.sleep>=7?'good':'bad',SL[h.sleep]+'h']:null;
+if(t==='crave'){const c=crv(k);return c.length?['',c.length>1?'both':c[0]]:null}
+if(t==='period')return per.map.has(k)?['','day '+per.map.get(k)]:null;
+if(t==='poop')return h.bm&&h.bm!=='0'?[h.bme==='hard'?'bad':'',h.bme||'✓']:null;
+if(t==='mood'){const m=h.mood||[];return m.length?['',m[0]]:null}
+if(t==='move'){const p=(h.ptx||(h.pt?[h.pt]:[])).filter(x=>x!=='none');return p.length||h.steps==='y'?['',p.length?{run:'run',circuit:'cardio',str:'lift'}[p[0]]||p[0]:'10k']:null}
+return null}
+function drawCal(per){const tk=S().key(S().today());if(!M){const c=S().cur;M=new Date(c.getFullYear(),c.getMonth(),1,12)}
+const y=M.getFullYear(),m=M.getMonth(),nd=new Date(y,m+1,0).getDate(),off=new Date(y,m,1).getDay(),L=TOP.filter(t=>ON.has(t[0])),one=L.length===1?L[0][0]:null;
+let c='<i class="cd e"></i>'.repeat(off);
+for(let d=1;d<=nd;d++){const k=S().key(new Date(y,m,d,12));let cls='',in_='';
+if(one){const r=mark(one,k,per);in_=r?`<span class="wd t-${one} ${r[0]}">${r[1]}</span>`:'<span class="wd"></span>'}
+else{const f=ON.has('food')?mark('food',k,per):null;if(f)cls+=' f-'+f[0];if(ON.has('period')&&per.map.has(k))in_+='<i class="pb"></i>';
+in_+='<span class="mk">'+L.filter(t=>t[0]!=='food'&&t[0]!=='period').map(([t])=>{const r=mark(t,k,per);return r&&!(t==='sleep'&&r[0]==='good')?`<i class="tdot t-${t}"></i>`:''}).join('')+'</span>'}
+c+=`<button class="cd${cls}${k===tk?' td':''}${k===SEL?' sel':''}" data-cd="${k}"><b>${d}</b>${in_}</button>`}
+$('cal').innerHTML=`<div class="tg">${TOP.map(([t,n])=>`<button class="t-${t}" data-tg="${t}" aria-pressed="${ON.has(t)}"><i class="tdot"></i>${n}</button>`).join('')}</div>
+<div class="cnav"><button data-cm="-1" aria-label="Previous month">‹</button><b>${M.toLocaleDateString([],{month:'long',year:'numeric'})}</b><button data-cm="1" aria-label="Next month">›</button></div>
+<div class="cgrid${one?' one':''}">${[...'SMTWTFS'].map(w=>`<div class="cw">${w}</div>`).join('')}${c}</div>${SEL?detail(per):''}`}
+function detail(per){const h=H(SEL),c=cal(SEL),R=[],MO=moods(),pt=(h.ptx||(h.pt?[h.pt]:[])).map(x=>({run:'Run',circuit:'Cardio',str:'Strength',none:'Rest'})[x]);
+if(has(SEL))R.push(['food',c!=null?n0(c)+' cal · '+n0(sweet(SEL))+' sweets':'Ate out']);
+if(h.sleep)R.push(['sleep',SL[h.sleep]+' h']);
+const cr=[crv(SEL).join(' + '),h.craveLv==='2'?'strong':'',{2:'hungry',3:'starving'}[h.hunger]||''].filter(Boolean).join(' · ');if(cr)R.push(['crave',cr]);
+if(per.map.has(SEL))R.push(['period','Day '+per.map.get(SEL)]);
+if(h.bm)R.push(['poop',h.bm==='0'?'None':h.bme||'Yes']);
+const mo=(h.mood||[]).map(x=>MO[x]||x).join(' ');if(mo)R.push(['mood',mo]);
+const mv=pt.concat(h.steps==='y'?['10k+ steps']:[]).join(' · ');if(mv)R.push(['move',mv]);
+return `<div class="cdet"><div class="cdh"><b>${D(SEL).toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'})}</b><button class="cgo" data-cgo="${SEL}">Open day</button></div>${R.map(([t,x])=>`<div class="kv"><span><i class="tdot t-${t}"></i>${TOP.find(a=>a[0]===t)[1]}</span><b>${x}</b></div>`).join('')||'<p class="nt">Nothing logged</p>'}</div>`}
+const insRow=t=>{const r=[...document.querySelectorAll('#ins .rp,#ins .in')].find(r=>((r.querySelector('b')||{}).textContent||'')===t);const sp=r&&r.querySelector('span');return sp?`<h4>${t}</h4><div class="ib">${sp.innerHTML}</div>`:''};
+const A=(u,t)=>`<a href="https://pubmed.ncbi.nlm.nih.gov/${u}/" target="_blank" rel="noopener">${t}</a>`;
+const kv=(a,b)=>`<div class="kv"><span>${a}</span><b>${b}</b></div>`;
+function cards(per){const tk=S().key(S().today()),K=Object.keys(S().days).filter(k=>ISO.test(k)&&k<=tk).sort();
+const L14=[];for(let i=0;i<14;i++)L14.push(add(tk,-i));
+const dn=K.filter(k=>k<tk&&cal(k)!=null&&S().isDoneDay(k)),avg=a=>a.reduce((x,k)=>x+cal(k),0)/a.length;
+// calories on days with something vs days without it; only shown with 5+ days each
+const gap=(f,g,label)=>{const a=dn.filter(f),b=dn.filter(g);if(a.length<5||b.length<5)return kv(label,'needs more days');const d=Math.round(avg(a)-avg(b));return kv(label,(d>0?'+':'−')+n0(Math.abs(d))+' cal')};
+const best=f=>{let b=0,r=0;if(!K.length)return 0;for(let k=K[0];k<=tk;k=add(k,1)){r=f(k)?r+1:0;if(r>b)b=r}return b};
+const wk=f=>{const w=[];for(let i=7;i>=0;i--){let c=0;for(let j=0;j<7;j++)if(f(add(tk,-(i*7+j))))c++;w.push(c)}return `<h4>Days a week, last 8 weeks</h4><div class="w8">${w.map(c=>`<span><i style="height:${2+c*5}px"></i>${c}</span>`).join('')}</div>`};
+const X={
+food(){const d=dn.slice(-14);if(!d.length)return ['–','Log a few days first',''];const sw=d.reduce((x,k)=>x+sweet(k),0)/d.length;
+return [n0(avg(d))+' cal a day',`goal 1,730 · sweets ${n0(sw)}`,kv('Days over',d.filter(k=>cal(k)>OVER).length+' of '+d.length)+['Empty calories','Your most filling foods','Try this week'].map(insRow).join('')]},
+sleep(){const n=L14.filter(k=>H(k).sleep),g=n.filter(k=>+H(k).sleep>=7);return n.length?[`${g.length} of ${n.length} nights 7h+`,'last 2 weeks',gap(k=>H(k).sleep&&+H(k).sleep<7,k=>+H(k).sleep>=7,'After short nights you eat')+`<p class="nt">Studies find the same: about 250–385 cal more (${A('27804960','2017')}, ${A('30870662','2019')}).</p>`+kv('Best streak',best(k=>+H(k).sleep>=7)+' nights')]:['–','Not logged yet','']},
+crave(){const n=L14.filter(k=>crv(k).length),c=t=>n.filter(k=>crv(k).includes(t)).length,hg=L14.filter(k=>['2','3'].includes(H(k).hunger)).length;return [n.length?`${n.length} day${n.length>1?'s':''}`:'No cravings logged','last 2 weeks',kv('Sweet',c('sweet')+' days')+kv('Salty',c('salty')+' days')+kv('Hungry',hg+' days')+gap(k=>crv(k).length,k=>!crv(k).length&&(H(k).crave||[]).length,'On craving days you eat')]},
+period(){const P=per.P,l=P[P.length-1];if(!l)return ['–','Not logged yet',''];const on=!l.ended&&diff(l.e,tk)<=1,since=diff(l.s,tk)+1;const len=p=>diff(p.s,p.e)+1;
+return [on?'Day '+since:`Ended ${md(l.e)}`,on?'started '+md(l.s):'day '+since+' since it started',P.slice(-6).reverse().map(p=>{const i=P.indexOf(p);return kv(md(p.s)+' – '+(p.ended?md(p.e):'?'),len(p)+' days'+(i?` · ${diff(P[i-1].s,p.s)} days after the last`:''))}).join('')+'<p class="nt">No predictions: your cycle is irregular, so a date would be a guess.</p>']},
+poop(){const n=L14.filter(k=>H(k).bm),w=n.filter(k=>H(k).bm!=='0'),hd=w.filter(k=>H(k).bme==='hard').length,went=k=>H(k).bm&&H(k).bm!=='0',f=dn.slice(-14);return n.length?[`${w.length} of ${n.length} days`,`hard ${hd} of ${w.length} times`,kv('Best streak',best(went)+' days')+(f.length?kv('Fiber',Math.round(f.reduce((x,k)=>x+S().fiberOf(S().days[k]),0)/f.length)+' g a day'):'')+wk(went)]:['–','Not logged yet','']},
+mood(){const c={},MO=moods();L14.forEach(k=>(H(k).mood||[]).forEach(x=>c[x]=(c[x]||0)+1));const T=Object.entries(c).sort((a,b)=>b[1]-a[1]);const st=L14.filter(k=>H(k).stress);return [T.length?'Mostly '+(MO[T[0][0]]||T[0][0]):'Not logged yet','last 2 weeks',T.map(([m,n])=>{const a=K.filter(k=>(H(k).mood||[]).includes(m)),sh=a.filter(k=>H(k).sleep&&+H(k).sleep<7).length;return kv(MO[m]||m,n+' day'+(n>1?'s':'')+(sh?` · ${sh} after short sleep`:''))}).join('')+kv('Stressful days',st.filter(k=>H(k).stress!=='1').length+' of '+st.length)]},
+move(){const n=L14.filter(k=>H(k).pt),p=n.filter(k=>H(k).pt!=='none').length,s=L14.filter(k=>H(k).steps),y=s.filter(k=>H(k).steps==='y').length;return [`${p} of ${n.length} days`,`10k steps on ${y} of ${s.length} days`,gap(k=>H(k).pt&&H(k).pt!=='none',k=>H(k).pt==='none','On exercise days you eat')+kv('Best 10k streak',best(k=>H(k).steps==='y')+' days')]}};
+$('topics').innerHTML=TOP.filter(t=>ON.has(t[0])).map(([t,n])=>{const [a,b,d]=X[t]();return `<div class="tc t-${t}${OPEN===t?' open':''}"><button type="button" class="tch" data-tc="${t}" aria-expanded="${OPEN===t}"><img class="seal" src="icons/s/${t}.svg" alt=""><span class="tcn">${n}</span><b>${a}</b><small>${b}</small><i class="chv">${OPEN===t?'−':'+'}</i></button>${OPEN===t?`<div class="tcb">${d}</div>`:''}</div>`}).join('')}
+function draw(){if(!$('cal')||!S())return;const per=periods();drawCal(per);cards(per)}
+function tab(t){document.body.dataset.tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===t?'page':'false'));const w=$('wt'),ms=document.querySelector('section[aria-label="Meals"]');if(t==='cal'){$('calsec').after(w);draw()}else ms.before(w);scrollTo(0,0)}
+let tm=null;const sched=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{draw()}catch(e){console.error(e)}},80)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cm],[data-cd],[data-cgo],[data-tg],[data-tc],[data-hg],#tabs button');if(!b)return;const d=b.dataset;
+if(d.tab)tab(d.tab);
+else if(d.hg){window.HOPEN=window.HOPEN===d.hg?null:d.hg;document.querySelectorAll('#hab .hg').forEach(g=>{const o=g.classList.contains('t-'+window.HOPEN);g.classList.toggle('open',o);g.firstElementChild.setAttribute('aria-expanded',o)})}
+else if(d.cm){M=new Date(M.getFullYear(),M.getMonth()+ +d.cm,1,12);SEL=null;draw()}
+else if(d.cd){SEL=SEL===d.cd?null:d.cd;draw()}
+else if(d.cgo){SEL=null;tab('today');S().goDay(d.cgo)}
+else if(d.tg){ON.has(d.tg)?ON.delete(d.tg):ON.add(d.tg);try{localStorage.setItem('cal-on',JSON.stringify([...ON]))}catch(_){}draw()}
+else if(d.tc){OPEN=OPEN===d.tc?null:d.tc;draw()}});
+const go=()=>{const hb=$('hab');if(!hb||!S()){setTimeout(go,200);return}
+const n=document.createElement('nav');n.id='tabs';n.innerHTML='<button data-tab="today"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/></svg>Today</button><button data-tab="cal"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15.5" rx="3"/><path d="M8 3v4M16 3v4"/><path class="k" d="M7.5 11h9M7.5 15h6"/></svg>Calendar</button>';document.body.appendChild(n);tab('today');
+new MutationObserver(sched).observe(hb,{childList:true,subtree:true});sched()};go();
 })();
