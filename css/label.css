@@ -86,3 +86,8 @@ dialog input{letter-spacing:.04em}
 .cbk{margin:10px 0 6px!important}.nk{text-align:center;margin:4px 0 10px!important}
 .wn small{display:block;font-size:8.5px;letter-spacing:0;color:var(--mute);margin-top:3px;text-transform:none}
 .kv b small{font-size:10px;color:var(--mute);margin-left:6px}.kv b small.ov{color:var(--red)}
+/* keys always fit one line */
+.lg{flex-wrap:nowrap!important;gap:0 14px!important;white-space:nowrap}.lg span{gap:5px;flex:none}
+/* weight: one dot a week, number on the dot, red goal line */
+#wt .wch{margin:6px 0 4px!important;overflow:visible}#wt .wch text{font-family:var(--serif);text-transform:uppercase}#wt .wcap{margin:18px 0 0!important}
+#wt .w2foot{border-top:1px solid var(--line);padding:10px 0;margin:0;font-size:11.5px}#wt .w2foot:first-of-type{margin-top:12px}#wt .w2foot b{font-weight:400}

@@ -8,7 +8,7 @@ const TOP=[['food','Food'],['sweet','Sweets'],['sleep','Sleep'],['crave','Cravin
 const KEY={food:['On plan','Over 1,730'],sweet:['200 or less','Over 200'],sleep:['6 hours or more','Under 6 hours'],crave:['Had a craving'],period:['Period'],poop:['Went'],mood:['Mood you logged'],move:['Worked out or 10k steps']};
 // what the number under each stamp means, and the goal it is compared with
 const GOAL={food:'goal 1,730',sweet:'goal 200',sleep:'goal 6h+'};
-const NUM={food:'Number = all calories you ate that day. Goal 1,730. Up to 60 over still counts as on plan.',sweet:'Number = all sweets calories you ate that day. Goal 200 or less.',sleep:'Number = hours you slept. Goal 6 or more.'};
+const NUM={period:'Ovulation and fertile days are estimates.',food:'Number = all calories you ate that day. Goal 1,730. Up to 60 over still counts as on plan.',sweet:'Number = all sweets calories you ate that day. Goal 200 or less.',sleep:'Number = hours you slept. Goal 6 or more.'};
 const vs=(v,g)=>`${n0(v)} cal <small class="${v>g?'ov':''}">${v>g?n0(v-g)+' over '+n0(g):'goal '+n0(g)}</small>`;
 const LOW={moody:'moody',anxious:'anxious',down:'down',foggy:'foggy',stressed:'stress'};
 const seal=(t,c='seal')=>`<img class="${c}" src="icons/s/${t}.svg" alt="">`;
@@ -34,12 +34,12 @@ if(t==='move'){const p=(h.ptx||(h.pt?[h.pt]:[])).filter(x=>x!=='none'),k10=h.ste
 return null}
 const ARW={up:'M12 18V7M7 11.5l5-5 5 5',down:'M12 6v11M7 12.5l5 5 5-5'};
 const pic=(t,r)=>!r?'<i class="pt0"></i>':r[0]==='yes'?seal(t,'pt'):ARW[r[0]]?`<i class="pt bad"><svg viewBox="0 0 24 24"><path d="${ARW[r[0]]}"/></svg></i>`:r[0]==='ov'?'<i class="pt ovu">✿</i>':r[0]==='fe'?'<i class="pt fer"></i>':'<i class="pt0"></i>';
-const legend=(t)=>`<div class="lg"><span>${seal(t,'')}${KEY[t][0]}</span>${KEY[t][1]?`<span>${pic(t,[t==='sleep'?'down':'up'])}${KEY[t][1]}</span>`:''}${t==='period'?'<span><i class="pt ovu">✿</i>Ovulation, estimate</span><span><i class="pt fer"></i>Fertile, estimate</span>':''}</div>`;
+const legend=(t)=>`<div class="lg"><span>${seal(t,'')}${KEY[t][0]}</span>${KEY[t][1]?`<span>${pic(t,[t==='sleep'?'down':'up'])}${KEY[t][1]}</span>`:''}${t==='period'?'<span><i class="pt ovu">✿</i>Ovulation</span><span><i class="pt fer"></i>Fertile</span>':''}</div>`;
 function drawCal(per){const tk=S().key(S().today()),sw=`<div class="seg"><button data-v="week" aria-pressed="${V==='week'}">Week</button><button data-v="month" aria-pressed="${V==='month'}">Month</button></div>`;
 if(V==='week'){const end=add(tk,WK*7),d=[];for(let i=6;i>=0;i--)d.push(add(end,-i));
 $('cal').innerHTML=sw+`<div class="cnav"><button data-w="-1" aria-label="Previous week">‹</button><b>${WK?md(d[0])+' – '+md(d[6]):'Last 7 days'}</b><button data-w="1" aria-label="Next week"${WK>=0?' disabled':''}>›</button></div>
 <div class="wg"><span></span>${d.map(k=>`<button class="wd0${k===tk?' td':''}${k===SEL?' sel':''}" data-cd="${k}">${'SMTWTFS'[D(k).getDay()]}<b>${D(k).getDate()}</b></button>`).join('')}${TOP.map(([t,n])=>`<button class="wn" data-tg="${t}">${n}${GOAL[t]?`<small>${GOAL[t]}</small>`:''}</button>${d.map(k=>{const r=mark(t,k,per);return `<span class="wc${r&&ARW[r[0]]?' b':''}">${pic(t,r)}${r&&!(t==='period'&&r[0]==='no')?`<small>${r[1].replace(/^([<\d–-]+\+?)h$/,'$1').replace('day ','day')}</small>`:''}</span>`}).join('')}`).join('')}</div>
-<div class="lg"><span>${seal('food','')}Good, or it happened</span><span>${pic('food',['up'])}Too much</span><span>${pic('food',['down'])}Too little</span></div><p class="nt nk">Food and sweets show the total calories you ate that day. Sleep shows hours.</p>${SEL?detail(per):''}`;return}
+<div class="lg"><span>${seal('food','')}Good or done</span><span>${pic('food',['up'])}Too much</span><span>${pic('food',['down'])}Too little</span></div><p class="nt nk">Food and sweets show the total calories you ate that day. Sleep shows hours.</p>${SEL?detail(per):''}`;return}
 if(!M){const c=S().cur;M=new Date(c.getFullYear(),c.getMonth(),1,12)}
 const y=M.getFullYear(),m=M.getMonth(),nd=new Date(y,m+1,0).getDate(),off=new Date(y,m,1).getDay();
 const c='<i class="cd e"></i>'.repeat(off)+Array.from({length:nd},(_,i)=>{const k=S().key(new Date(y,m,i+1,12)),r=mark(ON,k,per);return `<button class="cd${r?' has':''}${r&&ARW[r[0]]?' b':''}${k===tk?' td':''}${k===SEL?' sel':''}" data-cd="${k}"><b>${i+1}</b>${pic(ON,r)}<span class="wd">${r?r[1]:''}</span></button>`}).join('');
