@@ -71,3 +71,5 @@ body :is(button,input,select,textarea,.cbg span,.fcard,.mfic,.qed,.ped,.pedit){b
 .dish.dq .pq.q0{padding:43px 5px 18px 36px!important}.dish.dq .pq.q1{padding:43px 36px 18px 5px!important}.dish.dq .pq.q2{padding:18px 5px 43px 36px!important}.dish.dq .pq.q3{padding:18px 36px 43px 5px!important}
 .icb,.qrow{background:none!important;border-color:var(--line)!important;box-shadow:none!important}.qrow b,.icb b{font-weight:400!important}
 dialog input{letter-spacing:.04em}
+.wc{justify-content:flex-start!important;padding-top:7px;box-sizing:border-box}.wc .pt0{margin:12px 0}.wc .pt.fer{margin:9.5px 0}.wc .pt.bad{margin:1px 0}.wc small{letter-spacing:-.05em!important}
+.wc small{font-size:9px}

@@ -5,7 +5,7 @@ const md=k=>D(k).toLocaleDateString([],{month:'short',day:'numeric'}),n0=x=>Math
 const OVER=1790,ISO=/^\d{4}-\d\d-\d\d$/;
 const TOP=[['food','Food'],['sweet','Sweets'],['sleep','Sleep'],['crave','Cravings'],['period','Period'],['poop','Poop'],['mood','Mood'],['move','Exercise']];
 // one rule everywhere: a stamp = good, or it happened. coral = too much or too little.
-const KEY={food:['On plan','Too much'],sweet:['200 cal or less','Too much'],sleep:['6 hours or more','Too little'],crave:['Had a craving'],period:['Period'],poop:['Went'],mood:['Moody, anxious, down or foggy'],move:['Worked out or 10k steps']};
+const KEY={food:['On plan','Too much'],sweet:['200 cal or less','Too much'],sleep:['6 hours or more','Too little'],crave:['Had a craving'],period:['Period'],poop:['Went'],mood:['Mood you logged'],move:['Worked out or 10k steps']};
 const LOW={moody:'moody',anxious:'anxious',down:'down',foggy:'foggy'};
 const seal=(t,c='seal')=>`<img class="${c}" src="icons/s/${t}.svg" alt="">`;
 let M=null,SEL=null,ON='food',V='week',WK=0;try{const v=localStorage.getItem('cal-topic');if(KEY[v])ON=v}catch(_){}
@@ -25,7 +25,7 @@ if(t==='sleep')return h.sleep?[+h.sleep>=6?'yes':'down',SL[h.sleep]+'h']:null;
 if(t==='crave'){const c=crv(k);return c.length?['yes',c.length>1?'both':c[0]]:h.crave?['no','none']:null}
 if(t==='period')return per.map.has(k)?['yes','day '+per.map.get(k)]:per.ov.has(k)?['ov','ovul.']:per.fe.has(k)?['fe','']:null;
 if(t==='poop')return h.bm?h.bm==='0'?['no','none']:['yes',h.bme||'yes']:null;
-if(t==='mood'){const m=h.mood||[],l=m.find(x=>LOW[x]);return l?['yes',LOW[l]]:m.length?['no',m[0].slice(0,7)]:null}
+if(t==='mood'){const m=h.mood||[],l=m.find(x=>LOW[x])||m[0];return l?['yes',l==='energetic'?'energy':l]:null}
 if(t==='move'){const p=(h.ptx||(h.pt?[h.pt]:[])).filter(x=>x!=='none'),k10=h.steps==='y';return p.length||k10?['yes',k10?'10k':{run:'run',circuit:'cardio',str:'lift'}[p[0]]||p[0]]:null}
 return null}
 const ARW={up:'M12 18V7M7 11.5l5-5 5 5',down:'M12 6v11M7 12.5l5 5 5-5'};
