@@ -56,18 +56,16 @@ const mo=(h.mood||[]).map(x=>MO[x]||x).join(' ');if(mo)R.push(['mood',mo]);
 const mv=pt.concat(h.steps==='y'?['10k+ steps']:[]).join(' · ');if(mv)R.push(['move',mv]);
 return `<div class="cdet"><div class="cdh"><b>${D(SEL).toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'})}</b><button class="cgo" data-cgo="${SEL}">Open day</button></div>${R.map(([t,x])=>`<div class="kv"><span>${seal(t)}${TOP.find(a=>a[0]===t)[1]}</span><b>${x}</b></div>`).join('')||'<p class="nt">Nothing logged</p>'}</div>`}
 const insRow=t=>{const r=[...document.querySelectorAll('#ins .rp,#ins .in')].find(r=>((r.querySelector('b')||{}).textContent||'')===t);const sp=r&&r.querySelector('span');return sp?`<h4>${t==='Empty calories'?'Which sweets':t}</h4><div class="ib">${sp.innerHTML}</div>`:''};
-const A=(u,t)=>`<a href="https://pubmed.ncbi.nlm.nih.gov/${u}/" target="_blank" rel="noopener">${t}</a>`,W=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
-const EV={s:'<em>Strong</em>',m:'<em class="mid">Some evidence</em>',l:'<em class="low">Early or weak</em>'};
-const COCH=W('https://www.cochrane.org/about-us/news/featured-review-how-simple-changes-food-environments-could-reduce-overconsumption','Cochrane, 12 studies'),PLAN=W('https://research-portal.uu.nl/en/publications/planning-to-break-habits-efficacy-mechanisms-and-boundary-conditi/','snack habit studies');
+const EV={s:'<em>Strong proof</em>',m:'<em class="mid">Some proof</em>',l:'<em class="low">Weak proof so far</em>'};
 const RS={
-food:[`${EV.s}Protein keeps you full longer than carbs or fat (${A('18469287','review')}).`,`${EV.m}People who write down what they eat tend to lose more (${A('21185970','22 studies')}).`,`${EV.l}Moving snacks farther away cut how much people ate by about 19% (${COCH}).`],
+food:[`${EV.s}Protein keeps you full longer than carbs or fat.`,`${EV.m}People who write down what they eat tend to lose more.`,`${EV.l}Moving snacks farther away cut how much people ate by about 19%.`],
 sweet:null,
-sleep:[`${EV.s}Short sleep makes people eat about 250–385 cal more a day (${A('27804960','11 studies')}, ${A('30870662','41 trials')}).`],
-crave:[`${EV.m}A plan with a trigger and a swap works better than “I won’t eat it” (${PLAN}).`,`${EV.l}A brisk 15-minute walk lowered sugar cravings (${A('25760042','trial, 47 people')}).`],
-period:[`${EV.m}Doctors’ guideline: get checked if cycles keep going past 45 days, or you miss 3 months. Stress, weight loss and a lot of exercise can cause it (${W('https://www.endocrine.org/clinical-practice-guidelines/hypothalamic-amenorrhea','Endocrine Society')}).`],
-poop:[`${EV.m}Kiwi, prunes and rye bread can help with constipation (${W('https://www.cambridge.org/core/journals/proceedings-of-the-nutrition-society/article/dietary-management-of-chronic-constipation-a-review-of-evidencebased-strategies-and-clinical-guidelines/F83DAC358FF4253E61AE7B82E420E612/core-reader','review of trials')}).`],
-mood:[`${EV.m}People who walk more have fewer low-mood symptoms. This is a link, not proof (${A('39680407','33 studies')}).`],
-move:[`${EV.s}A workout usually doesn’t make you eat more that day (${A('23274127','meta-analysis')}).`]};
+sleep:[`${EV.s}Short sleep makes people eat about 250–385 cal more a day.`],
+crave:[`${EV.m}A plan with a trigger and a swap works better than just saying no.`,`${EV.l}A brisk 15-minute walk lowered sugar cravings.`],
+period:[`${EV.m}Doctors’ guideline: get checked if cycles keep going past 45 days, or you miss 3 months. Stress, weight loss and a lot of exercise can cause it.`],
+poop:[`${EV.m}Kiwi, prunes and rye bread can help with constipation.`],
+mood:[`${EV.m}People who walk more have fewer low-mood symptoms. This is a link, not proof.`],
+move:[`${EV.s}A workout usually doesn’t make you eat more that day.`]};
 RS.sweet=[RS.crave[0],RS.food[2]];
 const DO={sweet:'When I pass the candy bowl, I pick one and save the rest.',food:'Protein first at every meal. Then one treat.',sleep:'Short night? Protein first, and just one treat.',crave:'Craving? Walk 15 minutes, then decide.',period:'Show your doctor these dates.',poop:'Kiwi or prunes every day, with a full glass of water.',mood:'When I feel moody, I walk before I eat.',move:'When lunch ends, I walk 10 minutes.'};
 // each sentence on its own line
