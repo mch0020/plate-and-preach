@@ -91,3 +91,12 @@ dialog input{letter-spacing:.04em}
 /* weight: one dot a week, number on the dot, red goal line */
 #wt .wch{margin:6px 0 4px!important;overflow:visible}#wt .wch text{font-family:var(--serif);text-transform:uppercase}#wt .wcap{margin:18px 0 0!important}
 #wt .w2foot{border-top:1px solid var(--line);padding:10px 0;margin:0;font-size:11.5px}#wt .w2foot:first-of-type{margin-top:12px}#wt .w2foot b{font-weight:400}
+#wt .w2main{display:block!important}#wt .w2main>span,#wt .w2main>em{display:inline-block;font-size:11px!important;font-style:normal;margin:10px 14px 0 0!important}
+.wtwo{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:12px}.wtwo>div{padding:12px 0;display:flex;align-items:baseline;gap:8px}.wtwo>div+div{border-left:1px solid var(--line);padding-left:16px}#wt .wtwo b{font-size:36px!important}.wtwo small{font-size:12px;color:var(--mute)}
+#wt .wch{margin:18px 0 0!important}#wt .wcap{margin:8px 0 14px!important}#wtedit{font-size:11px!important}
+/* topic panels: a title with its dates, then one plain fact per line */
+.th{margin:0 0 14px!important}.th .ct{margin:0!important}.th small{display:block;margin-top:5px;font-size:11px!important}
+#topics .kv{align-items:baseline;padding:10px 0}#topics .kv span{flex:1 1 auto;min-width:0;text-wrap:balance;line-height:1.5}#topics .kv b{flex:none;white-space:nowrap}
+#topics h4{margin:22px 0 8px!important;font-size:12px!important;letter-spacing:.1em}.nt,.do,.overbn,.st p,.pln{text-wrap:pretty}#topics .ib{line-height:1.8;font-size:12px}
+#wt .w2main>span,#wt .w2main>em{display:block!important;margin:8px 0 0!important}
+.plist .pli .pln{word-break:keep-all!important}
