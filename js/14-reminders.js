@@ -7,7 +7,7 @@ const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getS
 async function disable(){try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){await window.__sb.from('plate_push_subs').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe()}}catch(_){}localStorage.removeItem('dp-rem');paint()}
 function paint(){let c=document.getElementById('remcard');if(!c){const hb=document.getElementById('hab');if(!hb)return;c=document.createElement('div');c.id='remcard';c.className='remcard';hb.after(c)}
 const on=localStorage.getItem('dp-rem')==='1'&&typeof Notification!=='undefined'&&Notification.permission==='granted';
-c.innerHTML=on?'<b>🔔 Reminders on</b><span>Weekdays 8:15, 11:25 and 4:55</span><button type="button" class="remoff">Turn off</button>':'<b>🔔 Reminders</b><span>Weekdays 8:15, 11:25, 4:55</span><button type="button" class="remon">Turn on</button>';
+c.innerHTML=on?'<b>🔔 Reminders on</b><span>Weekdays 0815, 1125, 1655</span><button type="button" class="remoff">Turn off</button>':'<b>🔔 Reminders</b><span>Weekdays 0815, 1125, 1655</span><button type="button" class="remon">Turn on</button>';
 const a=c.querySelector('.remon');if(a)a.onclick=()=>{a.textContent='Turning on…';enable(a)};const o=c.querySelector('.remoff');if(o)o.onclick=disable}
 // pause screen
 function calLeft(){const b=document.querySelector('#cbar .cb1 b');return b?b.textContent.trim():''}
