@@ -8,7 +8,7 @@ const TOP=[['food','Food'],['sweet','Sweets'],['sleep','Sleep'],['crave','Cravin
 const KEY={food:['On plan','Over 1,730'],sweet:['200 or less','Over 200'],sleep:['6 hours or more','Under 6 hours'],crave:['Had a craving'],period:['Period'],poop:['Went'],mood:['Mood you logged'],move:['Worked out or 10k steps']};
 // what the number under each stamp means, and the goal it is compared with
 const GOAL={food:'goal 1,730',sweet:'goal 200',sleep:'goal 6h+'};
-const NUM={period:'Ovulation and fertile days are estimates.',food:'Each number is the calories you ate that day. Your goal is 1,730. Up to 60 over is still on plan.',sweet:'Each number is the sweets calories you ate that day. Your goal is 200 or less.',sleep:'Each number is the hours you slept. Your goal is 6 or more.'};
+const NUM={period:'Ovulation and fertile days are estimates.',food:'Each number is the calories you ate that day. Your goal is 1,730. Up to 60 over is still on plan.',sweet:'Each number is the sweets calories you ate that day. Your goal is 200 or less.',sleep:'Hours you slept the night before. Your goal is 6 or more.'};
 const vs=(v,g)=>`${n0(v)} cal <small class="${v>g?'ov':''}">${v>g?n0(v-g)+' over '+n0(g):'goal '+n0(g)}</small>`;
 const LOW={moody:'moody',anxious:'anxious',down:'down',foggy:'foggy',stressed:'stress'};
 const seal=(t,c='seal')=>`<img class="${c}" src="icons/s/${t}.svg" alt="">`;
@@ -39,7 +39,7 @@ function drawCal(per){const tk=S().key(S().today()),sw=`<div class="seg"><button
 if(V==='week'){const end=add(tk,WK*7),d=[];for(let i=6;i>=0;i--)d.push(add(end,-i));
 $('cal').innerHTML=sw+`<div class="cnav"><button data-w="-1" aria-label="Previous week">‹</button><b>${WK?md(d[0])+' – '+md(d[6]):'Last 7 days'}</b><button data-w="1" aria-label="Next week"${WK>=0?' disabled':''}>›</button></div>
 <div class="wg"><span></span>${d.map(k=>`<button class="wd0${k===tk?' td':''}${k===SEL?' sel':''}" data-cd="${k}">${'SMTWTFS'[D(k).getDay()]}<b>${D(k).getDate()}</b></button>`).join('')}${TOP.map(([t,n])=>`<button class="wn" data-tg="${t}">${n}${GOAL[t]?`<small>${GOAL[t]}</small>`:''}</button>${d.map(k=>{const r=mark(t,k,per);return `<span class="wc${r&&ARW[r[0]]?' b':''}">${pic(t,r)}${r&&!(t==='period'&&r[0]==='no')?`<small>${r[1].replace(/^([<\d–-]+\+?)h$/,'$1').replace('day ','day')}</small>`:''}</span>`}).join('')}`).join('')}</div>
-<div class="lg"><span>${seal('food','')}Good or done</span><span>${pic('food',['up'])}Too much</span><span>${pic('food',['down'])}Too little</span></div><p class="nt nk">Food and sweets: calories you ate that day.<br>Sleep: hours you slept.</p>${SEL?detail(per):''}`;return}
+<div class="lg"><span>${seal('food','')}Good or done</span><span>${pic('food',['up'])}Too much</span><span>${pic('food',['down'])}Too little</span></div><p class="nt nk">Food and sweets: calories you ate that day.<br>Sleep: hours you slept the night before.</p>${SEL?detail(per):''}`;return}
 if(!M){const c=S().cur;M=new Date(c.getFullYear(),c.getMonth(),1,12)}
 const y=M.getFullYear(),m=M.getMonth(),nd=new Date(y,m+1,0).getDate(),off=new Date(y,m,1).getDay();
 const c='<i class="cd e"></i>'.repeat(off)+Array.from({length:nd},(_,i)=>{const k=S().key(new Date(y,m,i+1,12)),r=mark(ON,k,per);return `<button class="cd${r?' has':''}${r&&ARW[r[0]]?' b':''}${k===tk?' td':''}${k===SEL?' sel':''}" data-cd="${k}"><b>${i+1}</b>${pic(ON,r)}<span class="wd">${r?r[1]:''}</span></button>`}).join('');
@@ -48,7 +48,7 @@ $('cal').innerHTML=sw+`<div class="tg">${TOP.map(([t,n])=>`<button data-tg="${t}
 <div class="cgrid">${[...'SMTWTFS'].map(w=>`<div class="cw">${w}</div>`).join('')}${c}</div>${SEL?detail(per):''}`}
 function detail(per){const h=H(SEL),c=cal(SEL),R=[],MO=moods(),pt=(h.ptx||(h.pt?[h.pt]:[])).map(x=>({run:'Run',circuit:'Cardio',str:'Strength',none:'Rest'})[x]);
 if(has(SEL))R.push(['food',c!=null?vs(c,1730):'Ate out']);if(c!=null)R.push(['sweet',vs(sweet(SEL),200)]);
-if(h.sleep)R.push(['sleep',SL[h.sleep]+' h']);
+if(h.sleep)R.push(['sleep',SL[h.sleep]+' h <small>the night before</small>']);
 const cr=[crv(SEL).join(' + '),h.craveLv==='2'?'strong':'',{2:'hungry',3:'starving'}[h.hunger]||''].filter(Boolean).join(' · ');if(cr)R.push(['crave',cr]);
 if(per.map.has(SEL))R.push(['period','Day '+per.map.get(SEL)]);
 if(h.bm)R.push(['poop',h.bm==='0'?'None':(h.bm==='2'?'2 or more times':'Once')+(h.bme?h.bme==='hard'?', hard':', soft':'')]);
