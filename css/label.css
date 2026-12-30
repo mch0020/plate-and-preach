@@ -61,7 +61,6 @@ html body .meal .qtog,.cgo,#wtsave,.remcard .remon,.chips button[aria-pressed=tr
 .st,.st p,.ib{text-transform:none;letter-spacing:0}.st summary{text-transform:uppercase;letter-spacing:.08em;font-size:11px}.st em,.st em.mid,.st em.low{border-radius:0;border-color:#1b1a18;color:var(--ink)}.st a,.nt a,.ib a{color:var(--ink);text-decoration:underline}.ib b{font-weight:500}
 .w2main b{font-weight:400!important;letter-spacing:.02em}
 #tabs{background:#f1f0eb;border-top:var(--rule);box-shadow:none}#tabs button,#tabs button[aria-current=page]{letter-spacing:.12em;font-size:10.5px;font-weight:400;color:var(--mute)}#tabs button[aria-current=page]{color:var(--ink)}
-.stamp{display:block;width:92px;height:92px;margin:22px auto 6px}
 dialog{border-radius:0!important;background:#f1f0eb!important}
 body :is(button,input,select,textarea,.cbg span,.fcard,.mfic,.qed,.ped,.pedit){border-radius:0!important}
 .pgh.cP,.pgh.cC,.pgh.cF,.pgh.cS,.pgh.cX{color:var(--mute)!important}
@@ -73,3 +72,11 @@ body :is(button,input,select,textarea,.cbg span,.fcard,.mfic,.qed,.ped,.pedit){b
 dialog input{letter-spacing:.04em}
 .wc{justify-content:flex-start!important;padding-top:7px;box-sizing:border-box}.wc .pt0{margin:12px 0}.wc .pt.fer{margin:9.5px 0}.wc .pt.bad{margin:1px 0}.wc small{letter-spacing:-.05em!important}
 .wc small{font-size:9px}
+/* plate piles */
+.dish.dq .pqi{gap:2px!important}.cl{position:relative;display:block;flex:none}.dish.dq .cl .pc{position:absolute!important;width:var(--z)!important;height:var(--z)!important;display:block}
+/* icon buttons: a matching pair */
+.icacts{display:flex!important;flex-wrap:wrap;gap:8px!important}.icacts .ichd{flex:0 0 100%}
+.icacts .icbtn{flex:1 1 0!important;display:flex!important;align-items:center;justify-content:center;box-sizing:border-box;height:44px!important;min-height:0!important;margin:0!important;padding:0 10px!important;background:none!important;border:1px solid #1b1a18!important;border-radius:0!important;box-shadow:none!important;color:var(--ink)!important;font:inherit;font-size:12px!important;font-weight:400!important;letter-spacing:.1em!important;white-space:nowrap}
+.hab .hgb .chips:has([data-h=mood]){display:grid!important;grid-template-columns:repeat(3,1fr);gap:0!important;border-top:1px solid #1b1a18;border-left:1px solid #1b1a18}.hab .hgb .chips button[data-h=mood]{border:0!important;border-right:1px solid #1b1a18!important;border-bottom:1px solid #1b1a18!important;min-height:46px!important;padding:0 2px!important;font-size:11.5px!important}
+.brand .lg0 strong{font-weight:700!important;font-synthesis:weight}
+.plicp{background:none!important;border-radius:0!important;padding:4px 0 12px!important}

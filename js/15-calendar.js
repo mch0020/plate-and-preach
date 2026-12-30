@@ -6,7 +6,7 @@ const OVER=1790,ISO=/^\d{4}-\d\d-\d\d$/;
 const TOP=[['food','Food'],['sweet','Sweets'],['sleep','Sleep'],['crave','Cravings'],['period','Period'],['poop','Poop'],['mood','Mood'],['move','Exercise']];
 // one rule everywhere: a stamp = good, or it happened. coral = too much or too little.
 const KEY={food:['On plan','Too much'],sweet:['200 cal or less','Too much'],sleep:['6 hours or more','Too little'],crave:['Had a craving'],period:['Period'],poop:['Went'],mood:['Mood you logged'],move:['Worked out or 10k steps']};
-const LOW={moody:'moody',anxious:'anxious',down:'down',foggy:'foggy'};
+const LOW={moody:'moody',anxious:'anxious',down:'down',foggy:'foggy',stressed:'stress'};
 const seal=(t,c='seal')=>`<img class="${c}" src="icons/s/${t}.svg" alt="">`;
 let M=null,SEL=null,ON='food',V='week',WK=0;try{const v=localStorage.getItem('cal-topic');if(KEY[v])ON=v}catch(_){}
 const H=k=>((S().days[k]||{}).h)||{},has=k=>((S().days[k]||{}).items||[]).length>0;
@@ -25,7 +25,7 @@ if(t==='sleep')return h.sleep?[+h.sleep>=6?'yes':'down',SL[h.sleep]+'h']:null;
 if(t==='crave'){const c=crv(k);return c.length?['yes',c.length>1?'both':c[0]]:h.crave?['no','none']:null}
 if(t==='period')return per.map.has(k)?['yes','day '+per.map.get(k)]:per.ov.has(k)?['ov','ovul.']:per.fe.has(k)?['fe','']:null;
 if(t==='poop')return h.bm?h.bm==='0'?['no','none']:['yes',h.bme||'yes']:null;
-if(t==='mood'){const m=h.mood||[],l=m.find(x=>LOW[x])||m[0];return l?['yes',l==='energetic'?'energy':l]:null}
+if(t==='mood'){const m=h.mood||[],l=m.find(x=>LOW[x])||m[0];return l?['yes',l==='energetic'?'energy':LOW[l]||l]:null}
 if(t==='move'){const p=(h.ptx||(h.pt?[h.pt]:[])).filter(x=>x!=='none'),k10=h.steps==='y';return p.length||k10?['yes',k10?'10k':{run:'run',circuit:'cardio',str:'lift'}[p[0]]||p[0]]:null}
 return null}
 const ARW={up:'M12 18V7M7 11.5l5-5 5 5',down:'M12 6v11M7 12.5l5 5 5-5'};
@@ -84,7 +84,7 @@ crave(){const n=L14.filter(k=>crv(k).length),c=t=>n.filter(k=>crv(k).includes(t)
 period(){const P=per.P,l=P[P.length-1];if(!l)return ['Not logged','',''];const on=!l.ended&&diff(l.e,tk)<=1,since=diff(l.s,tk)+1;const len=p=>diff(p.s,p.e)+1;
 return [on?'Day '+since:`Ended ${md(l.e)}`,on?'started '+md(l.s):'day '+since+' since it started',P.slice(-6).reverse().map(p=>{const i=P.indexOf(p);return kv(md(p.s)+' – '+(p.ended?md(p.e):'?'),len(p)+' days')}).join('')+(P.length>1?kv('Between the last two',diff(P[P.length-2].s,l.s)+' days'):'')+kv('Last ovulation, estimate','~'+md(add(l.s,-14)))+kv('Next, only if 28 days','~'+md(per.next))+'<p class="nt">Your cycle is irregular, so these can be off by weeks, or it may not happen every cycle. Don’t use them for birth control.</p>']},
 poop(){const n=L14.filter(k=>H(k).bm),w=n.filter(k=>H(k).bm!=='0'),hd=w.filter(k=>H(k).bme==='hard').length,went=k=>H(k).bm&&H(k).bm!=='0',f=dn.slice(-14);return n.length?[`${w.length} days`,`hard ${hd} times`,kv('Best streak',best(went)+' days')+(f.length?kv('Fiber',Math.round(f.reduce((x,k)=>x+S().fiberOf(S().days[k]),0)/f.length)+' g a day'):'')+wk(went)]:['Not logged','','']},
-mood(){const c={},MO=moods();L14.forEach(k=>(H(k).mood||[]).forEach(x=>c[x]=(c[x]||0)+1));const T=Object.entries(c).sort((a,b)=>b[1]-a[1]);const st=L14.filter(k=>H(k).stress);return [T.length?'Mostly '+(MO[T[0][0]]||T[0][0]).toLowerCase():'Not logged','',T.map(([m,n])=>{const a=K.filter(k=>(H(k).mood||[]).includes(m)),sh=a.filter(k=>H(k).sleep&&+H(k).sleep<7).length;return kv(MO[m]||m,n+' day'+(n>1?'s':'')+(sh?` · ${sh} after short sleep`:''))}).join('')+kv('Stressful',st.filter(k=>H(k).stress!=='1').length+' days')]},
+mood(){const c={},MO=moods();L14.forEach(k=>(H(k).mood||[]).forEach(x=>c[x]=(c[x]||0)+1));L14.forEach(k=>{if('23'.includes(H(k).stress||'x')&&!(H(k).mood||[]).includes('stressed'))c.stressed=(c.stressed||0)+1});const T=Object.entries(c).sort((a,b)=>b[1]-a[1]);return [T.length?'Mostly '+(MO[T[0][0]]||T[0][0]).toLowerCase():'Not logged','',T.map(([m,n])=>{const a=K.filter(k=>(H(k).mood||[]).includes(m)),sh=a.filter(k=>H(k).sleep&&+H(k).sleep<6).length;return kv(MO[m]||m,n+' day'+(n>1?'s':'')+(sh?` · ${sh} after short sleep`:''))}).join('')]},
 move(){const n=L14.filter(k=>H(k).pt),p=n.filter(k=>H(k).pt!=='none').length,s=L14.filter(k=>H(k).steps),y=s.filter(k=>H(k).steps==='y').length;return [`${p} workouts`,'',kv('10k steps',y+' days')+gap(k=>H(k).pt&&H(k).pt!=='none',k=>H(k).pt==='none','On exercise days you eat')+kv('Best 10k streak',best(k=>H(k).steps==='y')+' days')]}};
 $('topics').innerHTML=V==='week'?`<div class="card7"><h3 class="ct">One thing to work on</h3><div class="tp sm">${seal('sweet','')}<div><b>Sweets</b><small>200 cal or less a day</small></div></div><p class="do">${DO.sweet}</p></div>`:(()=>{const n=TOP.find(t=>t[0]===ON)[1],[a,b,d]=X[ON]();return `<div class="card7"><h3 class="ct">${n}${ON==='period'?'':', last 2 weeks'}</h3><div class="tp">${seal(ON,'')}<div><b>${a}</b>${b?`<small>${b}</small>`:''}</div></div>${d}${study(ON)}</div>`})()}
 function draw(){if(!$('cal')||!S())return;const per=periods();drawCal(per);cards(per)}
