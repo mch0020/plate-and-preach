@@ -1,4 +1,4 @@
-# Daily Plate
+# RegulATE
 
 Personal calorie and portion tracker. Static site on GitHub Pages; data in Supabase (`plate_docs`, one row per day plus `foods`, owner-only).
 

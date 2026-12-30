@@ -214,3 +214,7 @@ html body #cbar .cbg span.z b{color:var(--go)!important}
 #pause{position:fixed;inset:0;z-index:950;background:rgba(30,28,25,.55);display:flex;align-items:center;justify-content:center;padding:20px}#pause .pbox{background:var(--card,#fff);border-radius:20px;padding:22px 20px;max-width:380px;width:100%;display:grid;gap:10px;box-shadow:0 10px 30px #0004}#pause small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--go);font-weight:700}#pause h2{margin:0;font-size:20px;line-height:1.35}#pause p{margin:0;color:var(--mute);font-size:14px}#pause p b{color:var(--ink)}#pause button{border:0;border-radius:12px;padding:13px;font:inherit;font-size:15px}#pause .pgo{background:var(--go);color:#fff}#pause .pok{background:var(--btn);color:var(--ink);border:1px solid var(--btnb)}
 
 .rall{margin:6px 0 4px;border:0;background:none;color:var(--go);text-decoration:underline;font:inherit;font-size:13px;padding:4px 0}
+
+#dayplate,.dpw,.rtn{display:none!important}
+.thb,:has(>.thb){display:none!important}.meal .mchev{display:none}
+html[data-theme=bapsang]{--bg:#f4eee4;--card:#fffdf9;--ink:#2e2a25;--mute:#85796a;--line:#e8dfd0;--soft:#f3efe5;--go:#c4533f;--btn:#e2ecdc;--btnb:#b5cbad;--band:#e3ecdc;--chip:#ebf1e5;--soft2:#f9f7f1;--bandl:#c3d4ba;--sel:#fcebe4;--sel2:#f4d4c8;--bad:#b9473a}
