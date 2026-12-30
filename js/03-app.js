@@ -432,22 +432,46 @@ return R('Cycle',t)})()+R('Fiber',`~${avgFb} g of 25 a day${avgFb<18?' — add v
 (ET||'');
 window.__RPT={avg,ov,N,avgP:+avgP.toFixed(2),avgS:+avgS.toFixed(2),avgFb,top:top.map(([f,c])=>[F[f][0],Math.round(100*c/totC)]),trig:trig.map(f=>F[f][0]),sweets:sw.map(f=>F[f][0]),protein:pr.map(f=>F[f][0]),weekday:wav.slice(0,3),eatingTimes:String(ET||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(),patterns:out.map(o=>o[0])}}
 {const nK=Object.keys(days).filter(k=>/^\d{4}/.test(k)&&has(days[k])).length;const drop=/^(On plan |Most often over|Favorite sweet|Extra food: habit)/;const cmp=/^(Short sleep|Sleep:|Hungrier after|.*: no (clear )?difference|.*days go better|You eat more on|Run & ruck|Stress and eating)/;for(let i=out.length-1;i>=0;i--){if(rpt&&drop.test(out[i][0])||(nK<7&&cmp.test(out[i][0])))out.splice(i,1)}}{const oh=out.map(o=>rpt?`<div class="rp"><b>${o[0]}</b><span>${o[1]}</span></div>`:`<div class="in"><b>${o[0]}</b><span>${o[1]}</span></div>`).join(''),bt='<button class="rpai"';$('ins').innerHTML=rpt&&rpt.includes(bt)?rpt.replace(bt,oh+bt):rpt+oh;try{focusRpt()}catch(_){}}}
-function focusRpt(){const ins=$('ins'),R=window.__RPT;if(!ins||!R)return;const rows=[...ins.querySelectorAll('.rp,.in')];if(rows.length<3)return;
-const title=r=>(r.querySelector('b')||{}).textContent||'',keep=new Set(['Average day','Sweets','Protein']);
-const swCal=Math.round(R.avgS*KC.S/10)*10,over=Math.round(R.avg-1730),pLow=R.avgP<TGT.P-.5;
-let f;if(swCal>=260)f=`Sweets are your biggest leak: ~${swCal} cal a day, ${swCal-200} more than your 200. Pick your one treat each morning and skip the rest.`;
-else if(over>=100)f=`You average ${over} cal over plan. Watch the food at the top of “Where your calories come from”.`;
-else if(pLow)f=`Protein is short: about ${Math.round(R.avgP*KC.P/10)*10} of your ${TGT.P*KC.P} cal a day. Eat protein first at every meal so you stay full.`;
-else f='You’re on plan. Keep doing exactly what you’re doing.';
-let ez='';try{const tk=key(today()),KK=Object.keys(days).filter(k=>/^\d{4}-/.test(k)&&k<tk&&(days[k].items||[]).length&&!isSpecialDay(k)).sort().slice(-14),cnt={};KK.forEach(k=>{const seen=new Set();(days[k].items||[]).forEach(e=>{if(F[e.f]&&F[e.f][2]==='S'&&!seen.has(e.f)){seen.add(e.f);cnt[e.f]=(cnt[e.f]||0)+1}})});const top=Object.entries(cnt).filter(([f,n])=>n>=2).sort((x,y)=>y[1]*fcal(y[0],1)-x[1]*fcal(x[0],1))[0];
-if(top&&KK.length>=3){const [tf,tn]=top,c=Math.round(fcal(tf,1)),perDay=c*tn/KK.length,kgM=perDay*30/7700,nm=F[tf][0];let tail='';try{const M=wtModel();if(M.n&&M.proj){const P0=M.proj(W0.goal,M.in7),P1=M.proj(W0.goal,M.in7-perDay);if(!P0.done){if(P0.never&&!P1.never)tail=` It turns “not at this intake” into reaching ${W0.goal} kg around ${fmtD(P1.date)}.`;else if(!P0.never&&!P1.never){const wk=Math.round((P0.date-P1.date)/(7*864e5));if(wk>=1)tail=` You'd reach ${W0.goal} kg about ${wk} week${wk>1?'s':''} sooner.`}}}}catch(_){}
-ez=`<div class="rez"><small>One easy change</small>You had ${nm} on ${tn} of the last ${KK.length} days (~${c} cal each). Skip it on those days, or have half, and you save ~${Math.round(perDay)} cal a day (≈ ${kgM.toFixed(2)} kg a month).${tail}</div>`}}catch(_){}
-let bm='';try{const tk=key(today()),KB=Object.keys(days).filter(k=>/^\d{4}-/.test(k)&&k<=tk&&(days[k].h||{}).bm).sort().slice(-14),hard=KB.filter(k=>(days[k].h||{}).bme==='hard').length,none=KB.filter(k=>(days[k].h||{}).bm==='0').length;
-if(KB.length>=4&&(hard+none)/KB.length>=0.4)bm=`<div class="rez"><small>Bathroom</small>Hard or no poop on ${hard+none} of the last ${KB.length} days, with about ${R.avgFb||'?'} g fiber a day. Chia and Metamucil soak up water, so without enough of it they make stool bigger and harder. Have a full glass of water with your chia, another with Metamucil, and aim for about 8 cups through the day.</div>`}catch(_){}
-const box=document.createElement('div');box.className='rfocus';box.innerHTML=`<small>Focus this week</small><b>${f}</b>${ez}${bm}`;
-const more=document.createElement('details');more.className='rmore';const sm=document.createElement('summary');more.appendChild(sm);let n=0;
-rows.forEach(r=>{const t=title(r);const sh=keep.has(t)&&!(t==='Protein'&&/^Protein/.test(f))&&!(t==='Sweets'&&/^Sweets/.test(f));if(t==='Protein'){const sp=r.querySelector('span');if(sp)sp.textContent=sp.textContent.replace(/([\d¼½¾⅓⅔.]+)\s*of\s*5 portions a day/,(m,x)=>{const v=parseFloat(x.replace('¼','.25').replace('½','.5').replace('¾','.75').replace('⅓','.33').replace('⅔','.67'))||0;return '~'+Math.round(v*KC.P/10)*10+' of '+TGT.P*KC.P+' cal a day'})}if(t==='Sweets'){const sp=r.querySelector('span');if(sp)sp.textContent=sp.textContent.replace(/ (All one-off treats|Plan your sweets).*$/,'')}if(!sh){more.appendChild(r);n++}});
-sm.textContent='More patterns';{const rs=[...more.children].filter(x=>x!==sm);if(rs.length>3){rs.slice(3).forEach(x=>x.style.display='none');const bt=document.createElement('button');bt.type='button';bt.className='rall';bt.textContent=`Show ${rs.length-3} more`;bt.onclick=()=>{rs.forEach(x=>x.style.display='');bt.remove()};more.appendChild(bt)}}const first=rows.find(r=>r.isConnected&&r.parentNode===ins)||ins.firstChild;ins.insertBefore(box,first);if(n)ins.appendChild(more)}
+function focusRpt(){const ins=$('ins');if(!ins)return;const rows=[...ins.querySelectorAll('.rp,.in')];if(rows.length<3)return;
+const title=r=>(r.querySelector('b')||{}).textContent||'';const cls=(rows.find(r=>title(r)==='Average day')||rows[0]).className;
+const tk=key(today()),ks=Object.keys(days).filter(k=>/^\d{4}-/.test(k)&&k<tk&&has(days[k])&&!isSpecialDay(k)&&isDoneDay(k)).sort();
+const H=k=>(days[k]||{}).h||{},C=k=>dayCal(days[k]),SW=k=>Math.round(T(k).S*KC.S),T=k=>tot(days[k]),n0=x=>Math.round(x).toLocaleString(),dd=k=>new Date(k+'T12:00').toLocaleDateString([],{month:'numeric',day:'numeric'});
+const avg=a=>a.reduce((x,k)=>x+C(k),0)/a.length;
+const mk=(t,html)=>{const r=document.createElement('div');r.className=cls;r.innerHTML=`<b>${t}</b><span>${html}</span>`;return r};
+const out=[],ef=[];
+const cmp=(la,A,lb,B)=>{if(A.length<2||B.length<2)return;ef.push({la,lb,a:avg(A),b:avg(B),na:A.length,nb:B.length})};
+cmp('10k+ steps',ks.filter(k=>H(k).steps==='y'),'under 10k',ks.filter(k=>H(k).steps==='n'));
+cmp('Under 7h sleep',ks.filter(k=>['4','5','6'].includes(H(k).sleep)),'7h+ sleep',ks.filter(k=>['7','8'].includes(H(k).sleep)));
+cmp('Rest days',ks.filter(k=>H(k).pt==='none'),'PT days',ks.filter(k=>H(k).pt&&H(k).pt!=='none'));
+cmp('Medium/high stress',ks.filter(k=>['2','3'].includes(H(k).stress)),'low stress',ks.filter(k=>H(k).stress==='1'));
+cmp('Felt hungry',ks.filter(k=>['2','3'].includes(H(k).hunger)),'felt fine',ks.filter(k=>H(k).hunger==='1'));
+ef.sort((x,y)=>(y.a-y.b)-(x.a-x.b));
+if(ef.length){out.push(mk('What changes how much you eat',`<table class="rtab"><tr><th></th><th>avg cal</th><th>vs other days</th></tr>${ef.map(e=>{const d=Math.round(e.a-e.b);return `<tr><td>${e.la}<small>${e.na} days vs ${e.nb} ${e.lb}</small></td><td>${n0(e.a)}</td><td class="${d>=100?'up':d<=-100?'dn':''}">${d>0?'+':''}${n0(d)}</td></tr>`}).join('')}</table>`));
+const big=ef.find(e=>e.na>=3&&e.nb>=3),d=big?Math.round(big.a-big.b):0;if(d>=150)out.unshift(mk('Your biggest trigger',`<b class="rbig">${big.la}: +${n0(d)} cal a day</b> (${n0(big.a)} vs ${n0(big.b)} on ${big.lb} days). On those days, have one treat and stop.`))}
+{const L=ks.slice(-14);if(L.length>=3){const fu={},fd={};let pc=0,vd=0;L.forEach(k=>{const d=days[k],seen=new Set();pc+=T(k).P*KC.P;if((d.items||[]).some(e=>F[e.f]&&(F[e.f][2]==='V'||/broc|kimchi|^v_|cabbage|squash/.test(e.f))))vd++;(d.items||[]).forEach(e=>{if(!F[e.f])return;fu[e.f]=(fu[e.f]||0)+fcal(e.f,e.n);if(!seen.has(e.f)){seen.add(e.f);fd[e.f]=(fd[e.f]||0)+1}})});
+const nm=f=>F[f][0].replace(/,.*$/,''),fb1=f=>{const x=(((days.foods||{}).h||{}).foods||{})[f];return FIB[f]!=null?FIB[f]:x?(x.fib||0)/normPortion(x).k:0};
+const sweets=Object.keys(fu).filter(f=>F[f][2]==='S').sort((a,b)=>fu[b]-fu[a]),swTot=sweets.reduce((x,f)=>x+fu[f],0);
+const fill=Object.keys(fu).filter(f=>fd[f]>=2&&fcal(f,1)>15&&F[f][2]!=='S').map(f=>{const c=fcal(f,1),p=((F[f][4]||{}).P||0)*KC.P;return [f,(p+fb1(f)*15)/c]}).filter(x=>x[1]>=.6).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]);
+const pAvg=pc/L.length,pT=TGT.P*KC.P,fbA=Math.round(L.reduce((a,k)=>a+fiberOf(days[k]),0)/L.length);
+out.push(mk('What you eat',`<table class="rtab"><tr><td>Protein</td><td class="${pAvg<pT-70?'up':''}">${n0(pAvg)} of ${pT} cal a day</td></tr><tr><td>Fiber</td><td class="${fbA<25?'up':''}">${fbA} g a day (aim 25+)</td></tr><tr><td>Veggies</td><td class="${vd<L.length*.7?'up':''}">${vd} of ${L.length} days</td></tr><tr><td>Sweets</td><td class="up">${n0(swTot)} cal in ${L.length} days (${n0(swTot/L.length)} a day)</td></tr></table>`));
+if(sweets.length)out.push(mk('Empty calories',sweets.slice(0,4).map(f=>`${nm(f)}: <b>${n0(fu[f])}</b> cal on ${fd[f]} day${fd[f]>1?'s':''}`).join('<br>')));
+if(fill.length)out.push(mk('Your most filling foods',`Lots of protein or fiber for the calories: ${fill.map(nm).join(', ')}. Build meals around these.`));
+const tips=[];if(sweets[0]){const PF=fill.filter(f=>((F[f][4]||{}).P||0)*KC.P/fcal(f,1)>=.6&&fb1(f)<1),pf=PF.slice(0,2).map(nm).join(' or ');tips.push(`Want ${nm(sweets[0])}? Eat ${pf||'some protein'} first, wait 20 minutes, then decide.`)};
+if(pAvg<pT-70&&fill.length)tips.push(`Add ${Math.round((pT-pAvg)/10)*10} cal of protein a day, e.g. one more serving of ${fill.filter(f=>((F[f][4]||{}).P||0)*KC.P/fcal(f,1)>=.6&&fb1(f)<1).map(nm).slice(0,2).join(' or ')||nm(fill[0])}.`);
+if(fbA<25)tips.push(`Fiber is ${25-fbA} g short. Veggies, berries or edamame at lunch fill you up for few calories.`);
+if(vd<L.length*.7)tips.push(`Put veggies on your plate every day. You had none on ${L.length-vd} days.`);
+if(tips.length)out.push(mk('Try this week',tips.slice(0,3).map(t=>'• '+t).join('<br>')))}}{const A=ks.filter(k=>SW(k)>200),B=ks.filter(k=>SW(k)<=200);if(A.length>=2&&B.length>=2){const a=avg(A),b=avg(B);out.push(mk('Sweets drive the total',`Days over 200 sweet cal: <b>${n0(a)}</b> cal avg (${A.length} days). Days at 200 or less: <b>${n0(b)}</b> (${B.length} days). That gap is ${n0(a-b)} cal.`))}}
+{const KB=ks.concat(H(tk).bm?[tk]:[]).filter(k=>H(k).bm).slice(-14);if(KB.length>=3){const went=KB.filter(k=>H(k).bm!=='0'),hard=went.filter(k=>H(k).bme==='hard').length,none=KB.length-went.length;let fb=0;try{fb=(window.__RPT||{}).avgFb||0}catch(_){}
+out.push(mk('Bathroom',`Went ${went.length} of ${KB.length} days · hard ${hard} of ${went.length} times · none ${none} day${none===1?'':'s'}${fb?` · ~${fb} g fiber a day`:''}.`))}}
+{const L=ks.slice(-14),y=(v,m)=>v==null||v===''?'–':(m[v]||v);const SL={4:'<5',5:'5–6',6:'6–7',7:'7–8',8:'8+'},ST={1:'L',2:'M',3:'H'},HU={1:'–',2:'✓',3:'✓✓'},PT={none:'–',run:'run',str:'str',circuit:'cardio'},BM={0:'none'};
+out.push(mk('Every day',`<details><summary>Show the numbers</summary><table class="rtab rday"><tr><th>Day</th><th>Cal</th><th>Sweet</th><th>Sleep</th><th>10k</th><th>PT</th><th>Stress</th><th>Hungry</th><th>Poop</th></tr>${L.map(k=>{const h=H(k),c=C(k);return `<tr><td>${dd(k)}</td><td class="${c>1730?'up':''}">${n0(c)}</td><td class="${SW(k)>200?'up':''}">${SW(k)}</td><td>${y(h.sleep,SL)}</td><td>${h.steps==='y'?'✓':h.steps==='n'?'–':''}</td><td>${y(h.pt,PT)}</td><td>${y(h.stress,ST)}</td><td>${y(h.hunger,HU)}</td><td>${h.bm==='0'?'none':h.bme||(h.bm?'✓':'')}</td></tr>`}).join('')}</table></details>`))}
+const keep=rows.filter(r=>['Average day','Sweets','Cycle'].includes(title(r))||/^Eating-out/.test(title(r)));
+keep.forEach(r=>{if(title(r)==='Sweets'){const sp=r.querySelector('span');if(sp)sp.textContent=sp.textContent.replace(/ (All one-off treats|Plan your sweets).*$/,'')}});
+const first=keep.find(r=>title(r)==='Average day'),sw=keep.find(r=>title(r)==='Sweets'),rest=keep.filter(r=>r!==first&&r!==sw);
+rows.forEach(r=>r.remove());ins.querySelectorAll('.rfocus,.rmore').forEach(x=>x.remove());
+const pos=ins.querySelector('.rpai');const add=r=>pos?ins.insertBefore(r,pos):ins.appendChild(r);
+const big=out[0]&&/^Your biggest/.test(title(out[0]))?[out.shift()]:[];
+const ORD=['What you eat','Empty calories','Sweets drive the total','What changes how much you eat','Your most filling foods','Try this week','Bathroom','Every day'];out.sort((x,y)=>ORD.indexOf(title(x))-ORD.indexOf(title(y)));[first,...big,...out,...rest].filter(Boolean).forEach(add)}
 
 // picker
 let pk={meal:null,food:null,n:1};
