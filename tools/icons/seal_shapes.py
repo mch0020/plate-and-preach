@@ -15,15 +15,15 @@ def petals(cx,cy,n,r1,r2,w):
 def leaf(x,y,a,l=13,w=4):return f'<path transform="translate({x} {y}) rotate({a})" d="M0 0C{l*.3} {-w} {l*.8} {-w} {l} 0C{l*.8} {w} {l*.3} {w} 0 0Z"/>'
 st='fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="C"'
 M={
-'food':('#c08a4e',f'<path d="M50 74V34" {st}/>'+''.join(leaf(50,y,a) for y,a in[(66,-35),(66,-145),(54,-35),(54,-145),(43,-40),(43,-140),(36,-90)])),
-'sleep':('#56789a','<path d="M56 28A23 23 0 1 0 72 60A19 19 0 0 1 56 28Z"/>'+petals(66,38,5,1,6,2)),
-'crave':('#94748f',f'<circle cx="40" cy="62" r="10"/><circle cx="61" cy="65" r="10"/><path d="M40 52Q44 38 56 30Q60 44 61 55" {st}/>'+leaf(56,31,-10,16,5)),
-'period':('#a5402f','<path d="M50 25C61 41 67 49 67 58A17 17 0 0 1 33 58C33 49 39 41 50 25Z"/>'),
-'poop':('#a07b56','<path d="M33 72a8 8 0 0 1 0-16h1a7.500 7.500 0 0 1 4-13h1c0-7 5-6 9-15c8 3 11 9 8 15h2a7.500 7.500 0 0 1 5 13h2a8 8 0 0 1 0 16Z"/>'),
-'mood':('#cf9d45',petals(50,42,12,6,18,3.2)+f'<circle cx="50" cy="42" r="5.500"/><path d="M50 60V77" {st}/>'+leaf(50,72,-30,12,3.5)+leaf(50,74,-150,12,3.5)),
-'all':('#8c7a62',''.join(petals(50+dx,50+dy,5,2,8,2.6) for dx,dy in[(0,-13),(-13,9),(13,9)])),
+'food':('#f0a05f',f'<path d="M50 74V34" {st}/>'+''.join(leaf(50,y,a) for y,a in[(66,-35),(66,-145),(54,-35),(54,-145),(43,-40),(43,-140),(36,-90)])),
+'sleep':('#6ea3dd','<path d="M56 28A23 23 0 1 0 72 60A19 19 0 0 1 56 28Z"/>'+petals(66,38,5,1,6,2)),
+'crave':('#ab8bd8',f'<circle cx="40" cy="62" r="10"/><circle cx="61" cy="65" r="10"/><path d="M40 52Q44 38 56 30Q60 44 61 55" {st}/>'+leaf(56,31,-10,16,5)),
+'period':('#e8798a','<path d="M50 25C61 41 67 49 67 58A17 17 0 0 1 33 58C33 49 39 41 50 25Z"/>'),
+'poop':('#c0946c','<path d="M33 72a8 8 0 0 1 0-16h1a7.500 7.500 0 0 1 4-13h1c0-7 5-6 9-15c8 3 11 9 8 15h2a7.500 7.500 0 0 1 5 13h2a8 8 0 0 1 0 16Z"/>'),
+'mood':('#f2bd4b',petals(50,42,12,6,18,3.2)+f'<circle cx="50" cy="42" r="5.500"/><path d="M50 60V77" {st}/>'+leaf(50,72,-30,12,3.5)+leaf(50,74,-150,12,3.5)),
+'all':('#dcb68c',''.join(petals(50+dx,50+dy,5,2,8,2.6) for dx,dy in[(0,-13),(-13,9),(13,9)])),
 'work':('#5a6b8c',f'<path d="M36 50H64" {st}/><rect x="28" y="36" width="8" height="28" rx="3"/><rect x="64" y="36" width="8" height="28" rx="3"/><rect x="21" y="42" width="5" height="16" rx="2"/><rect x="74" y="42" width="5" height="16" rx="2"/>'),
-'move':('#5f8c7e','<path d="M24 68L42 38L51 52L58 43L76 68Z"/><circle cx="64" cy="33" r="5"/>'),
+'move':('#66c0a0','<path d="M24 68L42 38L51 52L58 43L76 68Z"/><circle cx="64" cy="33" r="5"/>'),
 }
 for i,(k,(c,m)) in enumerate(M.items()):
   L=mix(c,'#ffffff',.42);D=mix(c,'#1c120a',.34);R=mix(c,'#ffffff',.14);I=mix(c,'#1c120a',.10)
