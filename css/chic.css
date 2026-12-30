@@ -121,3 +121,4 @@ button[data-h=mood][data-tone][aria-pressed=true]{background:#1f1b17!important;c
 #wt .w2msg,#wt .wleg{display:none!important}
 .dish.dq img,.plic img{filter:saturate(.88)}
 .hgh,.cd,.plist .pli{border-radius:0!important}.plic{border-radius:50%!important}.kv b{white-space:nowrap}
+.plist .pli .plic img,.plist .pli .plic svg{width:30px!important;height:30px!important}.dish.dq .pqi .pc img{width:calc(var(--z,24px)*1.22)!important;height:calc(var(--z,24px)*1.22)!important}

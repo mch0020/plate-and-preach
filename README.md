@@ -13,3 +13,8 @@ Personal calorie and portion tracker. Static site on GitHub Pages; data in Supab
 - `js/13-food-lookup.js` – Open Food Facts name lookup and barcode scan
 - `icons/` – food icons (`b/` built-in, `c/` custom)
 - `sw.js`, `manifest.json` – installable app
+
+## Icons
+Every icon is a hand-drawn SVG in `icons/d` (foods) and `icons/s` (topic seals). They are cached on the phone once by `sw.js`.
+To add one: draw it in `tools/icons/*.py`, run `python3 tools/icons/build.py`, and add `name:label` to `DL` in `js/03-app.js`. If you change an existing drawing, bump `IC` in `sw.js`.
+Foods without a chosen icon get one from their name (`DR` in `js/03-app.js`).
