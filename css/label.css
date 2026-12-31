@@ -130,3 +130,4 @@ body{padding-bottom:calc(var(--tabh,64px) + 84px)!important}
 #hab .hrow>span{text-transform:uppercase!important;letter-spacing:.06em!important;font-size:10.5px!important}
 html body #cbar .cb1>b{white-space:nowrap;padding-right:10px!important;min-width:0}html body #cbar .cb1>b small{width:auto!important;max-width:4.2em;letter-spacing:.06em!important}
 .qpin:not(.qfloat){bottom:calc(var(--tabh,64px) - 2px)!important}
+#pause .pbox{border-radius:0!important;border:var(--rule)!important;padding:20px!important}#pause small{font-weight:400!important;font-size:11px!important;letter-spacing:.1em}#pause h2{font-size:30px!important;font-weight:400!important;margin:14px 0 6px!important;letter-spacing:.03em}#pause p{margin:0 0 18px!important;font-size:12.5px!important;color:var(--ink)!important}
