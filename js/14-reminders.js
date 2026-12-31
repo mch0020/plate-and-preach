@@ -12,7 +12,7 @@ const a=c.querySelector('.remon');if(a)a.onclick=()=>{a.textContent='Turning onâ
 // pause screen
 function calLeft(){const b=document.querySelector('#cbar .cb1 b');return b?b.textContent.trim():''}
 function pause(){if(document.getElementById('pause'))return;const line=LINES[Math.floor(Date.now()/36e5)%LINES.length];const d=document.createElement('div');d.id='pause';d.innerHTML='<div class="pbox"><small>Before you eat</small><h2>'+line+'</h2><p>'+(calLeft()?'You have <b>'+calLeft().replace(/\s+/g,' ')+'</b> today.':'')+'</p><button type="button" class="pgo">I\'m hungry. Show me what fits</button><button type="button" class="pok">I\'m okay</button></div>';document.body.appendChild(d);
-d.querySelector('.pok').onclick=()=>d.remove();d.querySelector('.pgo').onclick=()=>{d.remove();const t=[...document.querySelectorAll('.qtog')].filter(x=>x.offsetParent).pop();if(t){t.scrollIntoView({block:'center'});setTimeout(()=>t.click(),200)}}}
+d.querySelector('.pok').onclick=()=>d.remove();d.querySelector('.pgo').onclick=()=>{d.remove();const t=document.querySelector('.qpin .qs');if(t)t.focus()}}
 const K='dp-last',GAP=2*36e5;function check(){const now=Date.now(),last=+localStorage.getItem(K)||now;const fromPush=/[?&]pause=1/.test(location.search);if(fromPush||now-last>GAP){setTimeout(pause,1200);if(fromPush)history.replaceState(null,'',location.pathname)}localStorage.setItem(K,now)}
 // tell the server the app was opened, so the 10-minute repeat is skipped
 let lastSeen=0;async function seen(){if(localStorage.getItem('dp-rem')!=='1'||Date.now()-lastSeen<6e4)return;lastSeen=Date.now();try{const se=await window.__sbReady;await window.__sb.from('plate_push_subs').update({seen_at:new Date().toISOString()}).eq('user_id',se.user.id)}catch(_){lastSeen=0}}

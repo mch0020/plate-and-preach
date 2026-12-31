@@ -22,3 +22,5 @@ Foods without a chosen icon get one from their name (`DR` in `js/03-app.js`).
 Look: `css/label.css` loads last and sets the printed-label style. Single-piece food drawings are in `tools/icons/d.py`; the plate repeats them by the count eaten (`pieces()` in `js/03-app.js`).
 
 The plate, fork and spoon come from `tools/icons/table.py`.
+
+Add food: `.qpin` bar pinned above the tabs. `qFilter()` lists recent foods or matches, `data-q1` logs the last amount in one tap (`qLog()` in `js/03-app.js`).
