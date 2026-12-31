@@ -20,14 +20,14 @@ document.addEventListener('click',e=>{if(e.target.closest('.qgo')){const ae=docu
 const tot=k=>((A.days[k]||{}).items||[]).reduce((a,e)=>a+(A.F[e.f]&&Object.keys(A.F[e.f][4]||{}).length?A.fcal(e.f,e.n):0),0)+290;
 const MSG=["A few minutes of taste, or a whole evening of peace? You get to choose.","Peace of mind lasts longer than this bite will.","You'll feel better tomorrow morning if you skip this one.","Is this hunger, or just wanting? Either way, it's your choice.","Future you will thank you for stopping here."];
 let before=null,bk=null;
-document.addEventListener('click',e=>{if(!e.target.closest('.qgo,.q1'))return;bk=null;const ks=window.__dayKey?[window.__dayKey()]:Object.keys(A.days).filter(x=>/^\d{4}-/.test(x));window.__snap=Object.fromEntries(ks.map(k=>[k,((A.days[k]||{}).items||[]).length]));window.__tot=Object.fromEntries(ks.map(k=>[k,tot(k)]))},true);
-document.addEventListener('click',e=>{if(!e.target.closest('.qgo,.q1'))return;setTimeout(()=>{if(!window.__tot)return;const ks=Object.keys(window.__tot);let k=ks.find(x=>((A.days[x]||{}).items||[]).length!==(window.__snap[x]??0))||ks.find(x=>Math.round(tot(x))!==Math.round(window.__tot[x]??290));if(!k)return;const b0=window.__tot[k]??290,b1=tot(k);window.__tot=null;if(b1<=1730||b1<=b0||b0>1730)return;/* ask once, when the day first goes over */
+document.addEventListener('click',e=>{if(!e.target.closest('.qgo,.qplus'))return;bk=null;const ks=window.__dayKey?[window.__dayKey()]:Object.keys(A.days).filter(x=>/^\d{4}-/.test(x));window.__snap=Object.fromEntries(ks.map(k=>[k,((A.days[k]||{}).items||[]).length]));window.__tot=Object.fromEntries(ks.map(k=>[k,tot(k)]))},true);
+document.addEventListener('click',e=>{if(!e.target.closest('.qgo,.qplus'))return;setTimeout(()=>{if(!window.__tot)return;const ks=Object.keys(window.__tot);let k=ks.find(x=>((A.days[x]||{}).items||[]).length!==(window.__snap[x]??0))||ks.find(x=>Math.round(tot(x))!==Math.round(window.__tot[x]??290));if(!k)return;const b0=window.__tot[k]??290,b1=tot(k);window.__tot=null;if(b1<=1730||b1<=b0||b0>1730)return;/* ask once, when the day first goes over */
 const over=Math.round(b1-1730),added=Math.round(b1-b0),m=MSG[Math.floor(Math.random()*MSG.length)];
 let o=document.getElementById('tempt');if(!o){o=document.createElement('div');o.id='tempt';document.body.appendChild(o)}
 o.innerHTML=`<div class="tbox"><b>That puts you ${over.toLocaleString()} cal over.</b><p>${m}</p><div class="tbtn"><button data-tundo>Skip it</button><button data-tkeep>Keep it</button></div></div>`;o.hidden=false;
 const snapK=(window.__lenAll||{})[k];o.querySelector('[data-tundo]').onclick=()=>{if(snapK){A.days[k].items=snapK;A.saveDay(k);A.render()}o.hidden=true};
 o.querySelector('[data-tkeep]').onclick=()=>{o.hidden=true}},60)},true);
-document.addEventListener('click',e=>{if(e.target.closest('.qgo,.q1')){const ks=Object.keys(A.days).filter(x=>/^\d{4}-/.test(x));const ck=window.__dayKey&&window.__dayKey();window.__lenAll=ck&&A.days[ck]?{[ck]:A.days[ck].items.map(x=>({...x}))}:{}}},true);
+document.addEventListener('click',e=>{if(e.target.closest('.qgo,.qplus')){const ks=Object.keys(A.days).filter(x=>/^\d{4}-/.test(x));const ck=window.__dayKey&&window.__dayKey();window.__lenAll=ck&&A.days[ck]?{[ck]:A.days[ck].items.map(x=>({...x}))}:{}}},true);
 })();
 
 
