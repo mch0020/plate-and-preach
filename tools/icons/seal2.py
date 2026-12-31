@@ -6,7 +6,7 @@ def sprig(x,y,a,f=1):
 def daisy(x,y,r):return petals(x,y,10,r*.3,r,r*.2)
 SP=sprig(27,67,-14)+sprig(73,67,14,-1)
 # extra flowers per seal: (x,y,size)
-FL={'sleep':[(69,40,8),(77,54,5)],'mood':[(50,41,16),(33,55,7),(68,57,7)],'period':[],'move':[(30,38,6)]}
+FL={'sleep':[(69,40,8),(77,54,5)],'mood':[(50,41,16),(33,55,7),(68,57,7)],'period':[],'ovulate':[(50,43,19)],'move':[(30,38,6)]}
 for i,(k,(c,m)) in enumerate(M.items()):
   if k=='mood':m=f'<path d="M50 56C50 66 49 72 50 80M34 60C37 70 44 74 50 78M67 62C64 71 56 75 50 79" {st}/>'.replace('width="3"','width="2.2"')+leaf(50,70,-35,11,3)+leaf(50,72,-145,11,3)
   if k=='sleep':m='<path d="M56 28A23 23 0 1 0 72 60A19 19 0 0 1 56 28Z"/>'

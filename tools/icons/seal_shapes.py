@@ -23,4 +23,6 @@ M={
 'mood':('#edb93f',petals(50,42,12,6,18,3.2)+f'<circle cx="50" cy="42" r="5.500"/><path d="M50 60V77" {st}/>'+leaf(50,72,-30,12,3.5)+leaf(50,74,-150,12,3.5)),
 'sweet':('#f0a3b6','<rect x="36" y="37" width="28" height="26" rx="11"/><path d="M37 50L22 38L25 50L22 62Z"/><path d="M63 50L78 38L75 50L78 62Z"/>'),
 'move':('#93b79c','<path d="M24 68L42 38L51 52L58 43L76 68Z"/><circle cx="64" cy="33" r="5"/>'),
+'fertile':('#f0b9bd','<path d="M50 24C58 31 61 39 58 47C56 52 53 54 50 54C47 54 44 52 42 47C39 39 42 31 50 24Z"/><path d="M50 54V78M50 70C43 70 37 66 35 58C43 58 49 62 50 70ZM50 66C57 66 63 62 65 54C57 54 51 58 50 66Z" stroke="C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>'),
+'ovulate':('#f0b9bd','<path d="M50 60V79M50 76C45 76 40 73 38 68C44 68 49 70 50 76ZM50 74C55 74 60 71 62 66C56 66 51 68 50 74Z" stroke="C" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'),
 }

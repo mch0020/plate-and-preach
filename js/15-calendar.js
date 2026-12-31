@@ -33,8 +33,8 @@ if(t==='mood'){const m=h.mood||[],l=m.find(x=>LOW[x])||m[0];return l?['yes',l===
 if(t==='move'){const p=(h.ptx||(h.pt?[h.pt]:[])).filter(x=>x!=='none'),k10=h.steps==='y';return p.length||k10?['yes',k10?'10k':{run:'run',circuit:'cardio',str:'lift'}[p[0]]||p[0]]:null}
 return null}
 const ARW={up:'M12 18V7M7 11.5l5-5 5 5',down:'M12 6v11M7 12.5l5 5 5-5'};
-const pic=(t,r)=>!r?'<i class="pt0"></i>':r[0]==='yes'?seal(t,'pt'):ARW[r[0]]?`<i class="pt bad"><svg viewBox="0 0 24 24"><path d="${ARW[r[0]]}"/></svg></i>`:r[0]==='ov'?'<i class="pt ovu">✿</i>':r[0]==='fe'?'<i class="pt fer"></i>':'<i class="pt0"></i>';
-const legend=(t)=>`<div class="lg"><span>${seal(t,'')}${KEY[t][0]}</span>${KEY[t][1]?`<span>${pic(t,[t==='sleep'?'down':'up'])}${KEY[t][1]}</span>`:''}${t==='period'?'<span><i class="pt ovu">✿</i>Ovulation</span><span><i class="pt fer"></i>Fertile</span>':''}</div>`;
+const pic=(t,r)=>!r?'<i class="pt0"></i>':r[0]==='yes'?seal(t,'pt'):ARW[r[0]]?`<i class="pt bad"><svg viewBox="0 0 24 24"><path d="${ARW[r[0]]}"/></svg></i>`:r[0]==='ov'?seal('ovulate','pt'):r[0]==='fe'?seal('fertile','pt'):'<i class="pt0"></i>';
+const legend=(t)=>`<div class="lg"><span>${seal(t,'')}${KEY[t][0]}</span>${KEY[t][1]?`<span>${pic(t,[t==='sleep'?'down':'up'])}${KEY[t][1]}</span>`:''}${t==='period'?`<span>${seal('ovulate','')}Ovulation</span><span>${seal('fertile','')}Fertile</span>`:''}</div>`;
 function drawCal(per){const tk=S().key(S().today()),sw=`<div class="seg"><button data-v="week" aria-pressed="${V==='week'}">Week</button><button data-v="month" aria-pressed="${V==='month'}">Month</button></div>`;
 if(V==='week'){const end=add(tk,WK*7),d=[];for(let i=6;i>=0;i--)d.push(add(end,-i));
 $('cal').innerHTML=sw+`<div class="cnav"><button data-w="-1" aria-label="Previous week">‹</button><b>${WK?md(d[0])+' – '+md(d[6]):'Last 7 days'}</b><button data-w="1" aria-label="Next week"${WK>=0?' disabled':''}>›</button></div>
