@@ -120,3 +120,12 @@ body{padding-bottom:calc(var(--tabh,64px) + 84px)!important}
 .qpin .cform,.qpin .cform *{border-radius:0!important}.qpin .cform{background:none!important;border:0!important;padding:0!important}.qpin .cform .cfhint{color:var(--mute)!important}.qpin .cform .cfhd,.qpin .cform .cfl span{font-weight:400!important}.qpin .cflook .icbtn{border:1px solid #1b1a18!important;background:none!important;height:42px;font-weight:400!important;font-size:12px!important}
 #tempt{z-index:900!important}body:has(#tempt:not([hidden])) #toast2{display:none!important}#tempt .tbox,.fck{border-radius:0!important}#tempt .tbox{border-top:var(--rule)}
 #fullck .fck{border:0!important;background:none!important;padding:10px 0!important;font-size:11.5px}
+/* my foods and editors: same flat rows as everything else */
+#mfov .mfr,.mfr{background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:10px 0!important}
+#mfov>*{border-radius:0!important;border-top:var(--rule)}.mfr .mfx,.mfr button[data-mfdel]{background:none!important}
+.mfq{border:1px solid #1b1a18!important;background:#fbfaf6!important}.mfclose{font-weight:400!important}
+.pedit,.plicp{background:none!important;border:0!important;box-shadow:none!important}.hmulti{text-transform:uppercase!important;letter-spacing:.06em!important;font-size:10.5px!important}
+.hab .hgb>*{color:var(--mute)}
+#mfov .mfr .mfx.arm{background:var(--red)!important;color:#fff!important}
+.pli + .pedit,.pli + .plicp{background:none!important;border-radius:0!important}
+#hab .hrow>span{text-transform:uppercase!important;letter-spacing:.06em!important;font-size:10.5px!important}
