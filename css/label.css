@@ -128,3 +128,5 @@ body{padding-bottom:calc(var(--tabh,64px) + 84px)!important}
 #mfov .mfr .mfx.arm{background:var(--red)!important;color:#fff!important}
 .pli + .pedit,.pli + .plicp{background:none!important;border-radius:0!important}
 #hab .hrow>span{text-transform:uppercase!important;letter-spacing:.06em!important;font-size:10.5px!important}
+html body #cbar .cb1>b{white-space:nowrap;padding-right:10px!important;min-width:0}html body #cbar .cb1>b small{width:auto!important;max-width:4.2em;letter-spacing:.06em!important}
+.qpin:not(.qfloat){bottom:calc(var(--tabh,64px) - 2px)!important}
