@@ -27,7 +27,7 @@ if(t==='food'){const c=cal(k);return c==null?null:[c<=OVER?'yes':'up',n0(c)]}
 if(t==='sweet'){if(!has(k)||S().isSpecialDay(k))return null;const c=sweet(k);return [c<=200?'yes':'up',n0(c)]}
 if(t==='sleep')return h.sleep?[+h.sleep>=6?'yes':'down',SL[h.sleep]+'h']:null;
 if(t==='crave'){const c=crv(k);return c.length?['yes',c.length>1?'both':c[0]]:h.crave?['no','none']:null}
-if(t==='period')return per.map.has(k)?['yes','day '+per.map.get(k)]:per.ov.has(k)?['ov','ovul.']:per.fe.has(k)?['fe','']:null;
+if(t==='period')return per.map.has(k)?['yes','day '+per.map.get(k)]:per.ov.has(k)?['ov','ovulate']:per.fe.has(k)?['fe','fertile']:null;
 if(t==='poop')return h.bm?h.bm==='0'?['no','none']:['yes',h.bme?h.bme==='hard'?'hard':'soft':'went']:null;
 if(t==='mood'){const m=h.mood||[],l=m.find(x=>LOW[x])||m[0];return l?['yes',l==='energetic'?'energy':LOW[l]||l]:null}
 if(t==='move'){const p=(h.ptx||(h.pt?[h.pt]:[])).filter(x=>x!=='none'),k10=h.steps==='y';return p.length||k10?['yes',k10?'10k':{run:'run',circuit:'cardio',str:'lift'}[p[0]]||p[0]]:null}
