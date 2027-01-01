@@ -95,6 +95,10 @@ $('topics').innerHTML=V==='week'?`<div class="card7"><h3 class="ct">One thing to
 function draw(){if(!$('cal')||!S())return;const per=periods();drawCal(per);cards(per)}
 function tab(t){document.body.dataset.tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===t?'page':'false'));const w=$('wt'),ms=document.querySelector('section[aria-label="Meals"]');if(t==='cal'){$('calsec').after(w);draw()}else ms.before(w);scrollTo(0,0)}
 let tm=null;const sched=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{draw()}catch(e){console.error(e)}},80)};
+// a check-in closes by itself once its last question is answered. Mood and workouts can have several answers, so they stay open.
+// Runs before the main handler saves and redraws. Undoing an answer never closes it.
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#hab [data-h]');if(!b||b.getAttribute('aria-pressed')==='true')return;const f=b.dataset.h,v=b.dataset.v,h=(S().days[S().key(S().cur)]||{}).h||{},cr=h.crave||[],real=cr.some(x=>x!=='none');
+const done=f==='sleep'||f==='period'||f==='bme'||(f==='bm'&&(v==='0'||!!h.bme))||(f==='crave'&&v==='none'&&!!h.hunger)||(f==='craveLv'&&!!h.hunger)||(f==='hunger'&&cr.length>0&&(!real||!!h.craveLv))||(f==='steps'&&!!h.pt);if(done)window.HOPEN=null},true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cm],[data-cd],[data-cgo],[data-tg],.seg [data-v],[data-w],[data-hg],#tabs button');if(!b)return;const d=b.dataset;
 if(d.tab)tab(d.tab);
 else if(d.hg){window.HOPEN=window.HOPEN===d.hg?null:d.hg;document.querySelectorAll('#hab .hg').forEach(g=>{const o=g.classList.contains('t-'+window.HOPEN);g.classList.toggle('open',o);g.firstElementChild.setAttribute('aria-expanded',o)})}
