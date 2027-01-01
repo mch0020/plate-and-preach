@@ -21,10 +21,12 @@ const moods=()=>[...document.querySelectorAll('button[data-h=mood]')].reduce((a,
 function periods(){const K=Object.keys(S().days).filter(k=>ISO.test(k)&&H(k).period).sort(),P=[];K.forEach(k=>{const p=H(k).period,l=P[P.length-1];if(p==='start'||!l||l.ended||diff(l.e,k)>7)P.push({s:k,e:k,ended:p==='end'});else{l.e=k;if(p==='end')l.ended=true}});const map=new Map();P.forEach(p=>{for(let k=p.s,n=1;k<=p.e;k=add(k,1),n++)map.set(k,n)});
 // ovulation is about 14 days before a period starts, so past ones can be estimated; the next one is a guess from a 28-day cycle
 const ov=new Set(),fe=new Set(),mk=s=>{const o=add(s,-14);if(!map.has(o)){ov.add(o);for(let j=-5;j<=1;j++)if(j&&!map.has(add(o,j)))fe.add(add(o,j))}return o};P.forEach(p=>mk(p.s));const l=P[P.length-1],next=l?mk(add(l.s,28)):null;return {P,map,ov,fe,next}}
+// today gets its food and sweets seals only after Done Eating; until then just the number so far
+const going=k=>k===S().key(S().today())&&H(k).closed!=='1';
 // [state, word]: yes = stamp, up / down = coral arrow, no = word only
 function mark(t,k,per){const h=H(k);
-if(t==='food'){const c=cal(k);return c==null?null:[c<=OVER?'yes':'up',n0(c)]}
-if(t==='sweet'){if(!has(k)||S().isSpecialDay(k))return null;const c=sweet(k);return [c<=200?'yes':'up',n0(c)]}
+if(t==='food'){const c=cal(k);return c==null?null:[c>OVER?'up':going(k)?'no':'yes',n0(c)]}
+if(t==='sweet'){if(!has(k)||S().isSpecialDay(k))return null;const c=sweet(k);return [c>200?'up':going(k)?'no':'yes',n0(c)]}
 if(t==='sleep')return h.sleep?[+h.sleep>=6?'yes':'down',SL[h.sleep]+'h']:null;
 if(t==='crave'){const c=crv(k);return c.length?['yes',c.length>1?'both':c[0]]:h.crave?['no','none']:null}
 if(t==='period')return per.map.has(k)?['yes','day '+per.map.get(k)]:per.ov.has(k)?['ov','ovulate']:per.fe.has(k)?['fe','fertile']:null;
@@ -39,7 +41,7 @@ function drawCal(per){const tk=S().key(S().today()),sw=`<div class="seg"><button
 if(V==='week'){const end=add(tk,WK*7),d=[];for(let i=6;i>=0;i--)d.push(add(end,-i));
 $('cal').innerHTML=sw+`<div class="cnav"><button data-w="-1" aria-label="Previous week">‹</button><b>${WK?md(d[0])+' – '+md(d[6]):'Last 7 days'}</b><button data-w="1" aria-label="Next week"${WK>=0?' disabled':''}>›</button></div>
 <div class="wg"><span></span>${d.map(k=>`<button class="wd0${k===tk?' td':''}${k===SEL?' sel':''}" data-cd="${k}">${'SMTWTFS'[D(k).getDay()]}<b>${D(k).getDate()}</b></button>`).join('')}${TOP.map(([t,n])=>`<button class="wn" data-tg="${t}">${n}${GOAL[t]?`<small>${GOAL[t]}</small>`:''}</button>${d.map(k=>{const r=mark(t,k,per);return `<span class="wc${r&&ARW[r[0]]?' b':''}">${pic(t,r)}${r&&!(t==='period'&&r[0]==='no')?`<small>${r[1].replace(/^([<\d–-]+\+?)h$/,'$1').replace('day ','day')}</small>`:''}</span>`}).join('')}`).join('')}</div>
-<div class="lg"><span>${seal('food','')}Good or done</span><span>${pic('food',['up'])}Too much</span><span>${pic('food',['down'])}Too little</span></div><p class="nt nk">Food and sweets: calories you ate that day.<br>Sleep: hours you slept the night before.</p>${SEL?detail(per):''}`;return}
+<div class="lg"><span>${seal('food','')}Good or done</span><span>${pic('food',['up'])}Too much</span><span>${pic('food',['down'])}Too little</span></div><p class="nt nk">Food and sweets: calories you ate that day.<br>Today gets its seal when you tap Done Eating.<br>Sleep: hours you slept the night before.</p>${SEL?detail(per):''}`;return}
 if(!M){const c=S().cur;M=new Date(c.getFullYear(),c.getMonth(),1,12)}
 const y=M.getFullYear(),m=M.getMonth(),nd=new Date(y,m+1,0).getDate(),off=new Date(y,m,1).getDay();
 const c='<i class="cd e"></i>'.repeat(off)+Array.from({length:nd},(_,i)=>{const k=S().key(new Date(y,m,i+1,12)),r=mark(ON,k,per);return `<button class="cd${r?' has':''}${r&&ARW[r[0]]?' b':''}${k===tk?' td':''}${k===SEL?' sel':''}" data-cd="${k}"><b>${i+1}</b>${pic(ON,r)}<span class="wd">${r?r[1]:''}</span></button>`}).join('');
@@ -47,9 +49,9 @@ $('cal').innerHTML=sw+`<div class="tg">${TOP.map(([t,n])=>`<button data-tg="${t}
 <div class="cnav"><button data-cm="-1" aria-label="Previous month">‹</button><b>${M.toLocaleDateString([],{month:'long',year:'numeric'})}</b><button data-cm="1" aria-label="Next month">›</button></div>${legend(ON)}${NUM[ON]?`<p class="nt nk">${ln(NUM[ON])}</p>`:''}
 <div class="cgrid">${[...'SMTWTFS'].map(w=>`<div class="cw">${w}</div>`).join('')}${c}</div>${SEL?detail(per):''}`}
 function detail(per){const h=H(SEL),c=cal(SEL),R=[],MO=moods(),pt=(h.ptx||(h.pt?[h.pt]:[])).map(x=>({run:'Run',circuit:'Cardio',str:'Strength',none:'Rest'})[x]);
-if(has(SEL))R.push(['food',c!=null?vs(c,1730):'Ate out']);if(c!=null)R.push(['sweet',vs(sweet(SEL),200)]);
+if(has(SEL))R.push(['food',c!=null?c>1730&&c<=OVER?n0(c)+' cal <small>on plan, goal 1,730</small>':vs(c,1730):'Ate out']);if(c!=null)R.push(['sweet',vs(sweet(SEL),200)]);
 if(h.sleep)R.push(['sleep',SL[h.sleep]+' h <small>the night before</small>']);
-const cr=[crv(SEL).join(' + '),h.craveLv==='2'?'strong':'',{2:'hungry',3:'starving'}[h.hunger]||''].filter(Boolean).join(' · ');if(cr)R.push(['crave',cr]);
+const cr=[crv(SEL).join(' + ')||((h.crave||[]).includes('none')?'no craving':''),h.craveLv==='2'?'strong':'',{2:'hungry',3:'starving'}[h.hunger]||''].filter(Boolean).join(' · ');if(cr)R.push(['crave',cr]);
 if(per.map.has(SEL))R.push(['period','Day '+per.map.get(SEL)]);
 if(h.bm)R.push(['poop',h.bm==='0'?'None':(h.bm==='2'?'2 or more times':'Once')+(h.bme?h.bme==='hard'?', hard':', soft':'')]);
 const mo=(h.mood||[]).map(x=>MO[x]||x).join(' ');if(mo)R.push(['mood',mo]);
@@ -92,7 +94,7 @@ poop(){const n=L14.filter(k=>H(k).bm),w=n.filter(k=>H(k).bm!=='0'),h=w.filter(k=
 mood(){const c={},MO=moods();L14.forEach(k=>(H(k).mood||[]).forEach(x=>c[x]=(c[x]||0)+1));L14.forEach(k=>{if(H(k).stress==='3'&&!(H(k).mood||[]).includes('stressed'))c.stressed=(c.stressed||0)+1});const T=Object.entries(c).sort((a,b)=>b[1]-a[1]),sh=L14.filter(k=>(H(k).mood||[]).some(x=>LOW[x]||x==='sleepy')),q=sh.filter(k=>H(k).sleep&&+H(k).sleep<6).length;return [D14,T.map(([m,n])=>kv('Days you felt '+(MO[m]||m).toLowerCase(),dy(n))).join('')+(q?kv('Low or sleepy days after a short night',of(q,sh.length)):'')]},
 move(){const n=L14.filter(k=>H(k).pt),p=n.filter(k=>H(k).pt!=='none').length,y=L14.filter(k=>H(k).steps==='y').length;return [D14,kv('Days you worked out',dy(p))+kv('Days you walked 10,000 steps',dy(y))+gap(k=>H(k).pt&&H(k).pt!=='none',k=>H(k).pt==='none','On workout days, you eat')]}};
 $('topics').innerHTML=V==='week'?`<div class="card7"><h3 class="ct">One thing to work on</h3><div class="tp sm">${seal('sweet','')}<div><b>Sweets</b><small>200 cal or less a day</small></div></div><p class="do">${ln(DO.sweet)}</p></div>`:(()=>{const n=TOP.find(t=>t[0]===ON)[1].toLowerCase(),[a,d]=X[ON]();return `<div class="card7"><div class="tp th">${seal(ON,'')}<div><h3 class="ct">Your ${n}</h3>${a?`<small>${a}</small>`:''}</div></div>${d||'<p class="nt">Nothing logged yet.</p>'}${hd('Try this')}${study(ON)}</div>`})()}
-function draw(){if(!$('cal')||!S())return;const per=periods();drawCal(per);cards(per)}
+function draw(){document.body.classList.toggle('calmonth',V==='month');if(!$('cal')||!S())return;const per=periods();drawCal(per);cards(per)}
 function tab(t){document.body.dataset.tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===t?'page':'false'));const w=$('wt'),ms=document.querySelector('section[aria-label="Meals"]');if(t==='cal'){$('calsec').after(w);draw()}else ms.before(w);scrollTo(0,0)}
 let tm=null;const sched=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{draw()}catch(e){console.error(e)}},80)};
 // tapping anywhere outside an open check-in closes it
