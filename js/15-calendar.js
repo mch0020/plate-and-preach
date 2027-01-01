@@ -95,6 +95,8 @@ $('topics').innerHTML=V==='week'?`<div class="card7"><h3 class="ct">One thing to
 function draw(){if(!$('cal')||!S())return;const per=periods();drawCal(per);cards(per)}
 function tab(t){document.body.dataset.tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===t?'page':'false'));const w=$('wt'),ms=document.querySelector('section[aria-label="Meals"]');if(t==='cal'){$('calsec').after(w);draw()}else ms.before(w);scrollTo(0,0)}
 let tm=null;const sched=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{draw()}catch(e){console.error(e)}},80)};
+// tapping anywhere outside an open check-in closes it
+document.addEventListener('click',e=>{if(!window.HOPEN||!e.target.closest||e.target.closest('#hab .hg'))return;window.HOPEN=null;document.querySelectorAll('#hab .hg.open').forEach(g=>{g.classList.remove('open');g.firstElementChild.setAttribute('aria-expanded',false)})},true);
 // a check-in closes by itself once its last question is answered. Mood and workouts can have several answers, so they stay open.
 // Runs before the main handler saves and redraws. Undoing an answer never closes it.
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#hab [data-h]');if(!b||b.getAttribute('aria-pressed')==='true')return;const f=b.dataset.h,v=b.dataset.v,h=(S().days[S().key(S().cur)]||{}).h||{},cr=h.crave||[],real=cr.some(x=>x!=='none');
