@@ -181,3 +181,5 @@ body[data-tab=cal] #wt .w2main>em{margin:10px 0 0!important;color:var(--mute)!im
 body[data-tab=today] #badges,body.calmonth #badges{display:none!important}.badges{margin-top:0}
 .wg .g{border-top:var(--rule)!important}.wg{border-bottom:var(--rule)}
 .tp.sm b{line-height:1.5}
+/* no add-food bar on Calendar, so no space is kept for it */
+body[data-tab=cal],body[data-tab=cal].eatdone{padding-bottom:calc(var(--tabh,64px) + 8px)!important}
