@@ -173,4 +173,4 @@ html body .brand .lg0{display:block!important;width:auto!important;max-width:non
 .bdg img{display:block;width:56px;height:56px}.bdg b{display:block;font-weight:400;font-size:12px;margin-top:4px}.bdg .off img{filter:grayscale(1);opacity:.28}.bdg .off b{color:var(--mute)}
 .bdn{margin:8px 0 0;font-size:11px;color:var(--mute);letter-spacing:.04em}
 body.eatdone{padding-bottom:calc(var(--tabh,64px) + 88px)!important}
-#wt .w2main>.wavl{margin:14px 0 0!important;color:var(--mute)}#wt .w2main>em{margin:12px 0 0!important;font-size:12px!important;color:var(--ink)!important}
+#wt .w2main>.wavl{margin:14px 0 0!important;color:var(--mute)}#wt .w2main>em{margin:12px 0 0!important;font-weight:400!important;font-size:12px!important;color:var(--ink)!important}
