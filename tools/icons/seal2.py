@@ -13,7 +13,7 @@ for i,(k,(c,m)) in enumerate(M.items()):
   fl=FL.get(k,[]);m+=''.join(daisy(*f) for f in fl)
   dk=mix(c,'#6b3524',.34);d2=mix(c,'#6b3524',.16);lt=mix(c,'#ffffff',.5);l2=mix(c,'#ffffff',.2);cr=mix(c,'#fffaf0',.84);col=lambda t,q:t.replace('"C"','"'+q+'"')
   g=lambda t,q,dx,dy,o=1:f'<g transform="translate({dx} {dy})" fill="{q}" opacity="{o}">{col(t,q)}</g>'
-  sp=SP if k in('sweet','crave','period','poop','b50') else ''
+  sp=SP if k in('sweet','crave','period','poop') else ''
   b=blob(45,2.6,i*1.3)
   s=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="a" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="{lt}"/><stop offset=".4" stop-color="{c}"/><stop offset="1" stop-color="{dk}"/></linearGradient><linearGradient id="b" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="{dk}"/><stop offset=".55" stop-color="{c}"/><stop offset="1" stop-color="{lt}"/></linearGradient><linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{mix(c,"#6b3524",.07)}"/><stop offset="1" stop-color="{l2}"/></linearGradient></defs><path d="{b}" fill="url(#a)"/><path d="{b}" fill="{c}" transform="translate(4 4) scale(.92)"/><circle cx="50" cy="50" r="35.5" fill="url(#b)"/><circle cx="50" cy="50" r="33" fill="url(#c)"/>'
   if sp:s+=g(sp,d2,.7,.8)+g(sp,l2 if k!='poop' else lt,0,0)

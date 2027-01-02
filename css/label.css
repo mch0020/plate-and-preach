@@ -168,8 +168,21 @@ html body #cbar .cbg{grid-template-columns:repeat(4,1fr)!important}
 /* ---- good days and badges ---- */
 .donebar small.gm{color:#5f7d48;font-size:12px}
 html body .brand .lg0{display:block!important;width:auto!important;max-width:none!important;margin:0!important;text-align:center!important}html body .brand #greet{text-wrap:balance}
-.badges{border-top:var(--rule);margin-top:18px;padding-top:14px}.badges .w2top small{font-size:12px;color:var(--mute)}body[data-tab=cal] .badges{display:none}
+.badges{border-top:var(--rule);margin-top:22px;padding:16px 0 22px}.badges .w2top small{font-size:12px;color:var(--mute)}
 .bdg{display:flex;justify-content:space-between;padding-top:12px}.bdg div{width:56px;text-align:center}
 .bdg img{display:block;width:56px;height:56px}.bdg b{display:block;font-weight:400;font-size:12px;margin-top:4px}.bdg .off img{filter:grayscale(1);opacity:.28}.bdg .off b{color:var(--mute)}
 .bdn{margin:8px 0 0;font-size:11px;color:var(--mute);letter-spacing:.04em}
-body.eatdone{padding-bottom:calc(var(--tabh,64px) + 116px)!important}
+body.eatdone{padding-bottom:calc(var(--tabh,64px) + 88px)!important}
+/* ---- fewer lines: one thin rule between sections, space everywhere else ---- */
+html{--rule:1px solid #1b1a18}
+.brand{border-bottom:0!important}.brand .bt{padding-bottom:4px!important}
+html[data-theme=bapsang] #cbar{border-top:0!important}
+html body #cbar .cb1 .cbl{border-left:0!important}
+html body #cbar .cbg,#cbar .cbg{border-top:0!important;border-bottom:0!important}html body #cbar .cbg span+span{border-left:0!important}
+#cbar .cbbar{margin-bottom:8px!important}#cbar .tjar{border-top:0!important;padding-top:16px}
+.wtwo{border:0!important;margin-top:4px!important}.wtwo>div{padding:6px 0!important}.wtwo>div+div{border-left:0!important}
+.plist .pli,.plist .pgh,.plist .pli.ped{border:0!important}
+#hab .hgrp,#hab .hg,#hab .hgh,#hab .hrow{border:0!important}
+.asd{border:0!important;gap:6px 0!important}.asd button,.asd button[aria-pressed=true]{border:0!important}
+.wg,.wg>*{border:0!important}
+#topics .kv,.do,#wt .w2foot{border-top:0!important;border-bottom:0!important}
