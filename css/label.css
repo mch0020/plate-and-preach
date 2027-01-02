@@ -161,3 +161,16 @@ body.eatdone .donebar button{border:0;padding:0 2px;min-width:56px;height:48px;f
 .tjar p{margin:6px 0 8px;font-size:13px;line-height:1.5}.tjar small{font-size:11px;color:var(--mute);letter-spacing:.04em}
 html body #cbar .cbg{grid-template-columns:repeat(4,1fr)!important}
 #cbar .tjar{border-bottom:0;border-top:var(--rule);padding-bottom:12px}
+/* ---- calmer top: just the name and hello ---- */
+.brand{grid-template-columns:1fr!important}.brand .bno{display:none!important}
+.brand .bt{display:block!important;text-align:center;padding:14px 0 13px!important}html body .brand #greet{display:block;text-align:center!important;max-width:none}
+#cbar .cbbar{margin-bottom:14px}
+/* ---- garden of good days ---- */
+body.eatdone .donebar{flex-wrap:wrap;row-gap:6px}
+.donebar small.gm{color:#5f7d48;font-size:12px}
+.gard{flex:1 0 100%;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:7px}
+.gard span{display:flex;gap:2px}.gard svg{width:13px;height:21px;display:block}.gard small{margin:0!important;white-space:nowrap;font-size:10px!important;letter-spacing:.03em!important}
+.gard .new{transform-origin:50% 100%;animation:bloom .9s ease-out 1}
+@keyframes bloom{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.gard .new{animation:none}}
+html body .brand .lg0{display:block!important;width:auto!important;max-width:none!important;margin:0!important;text-align:center!important}html body .brand #greet{text-wrap:balance}
