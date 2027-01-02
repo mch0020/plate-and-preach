@@ -29,7 +29,7 @@ html body section.wrap>h2,html body .wrap h2{font-family:var(--serif)!important;
 #tabs{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 16px calc(6px + env(safe-area-inset-bottom))}
 #tabs button{flex:1;background:transparent;border:0;border-radius:999px;padding:12px 0;font:inherit;font-size:14px;color:var(--mute)}#tabs button[aria-current=page]{background:var(--ink);color:var(--card)}
 body{padding-bottom:84px!important}
-body[data-tab=today] #calsec,#patsec #ins,body[data-tab=today] #wt .w2main~*,body[data-tab=today] #patsec{display:none!important}
+body[data-tab=today] #calsec,#patsec #ins,body[data-tab=today] #wt .w2main~*:not(.hscene),body[data-tab=cal] #wt .hscene,body[data-tab=today] #patsec{display:none!important}
 body[data-tab=cal] #cbar,body[data-tab=cal] #fullck,body[data-tab=cal] .day,body[data-tab=cal] section[aria-label=Meals],body[data-tab=cal] section[aria-label="How today went"]{display:none!important}
 #calsec{padding-top:12px}
 /* check-in */
