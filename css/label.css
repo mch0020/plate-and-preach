@@ -165,22 +165,11 @@ html body #cbar .cbg{grid-template-columns:repeat(4,1fr)!important}
 .brand{grid-template-columns:1fr!important}.brand .bno{display:none!important}
 .brand .bt{display:block!important;text-align:center;padding:14px 0 13px!important}html body .brand #greet{display:block;text-align:center!important;max-width:none}
 #cbar .cbbar{margin-bottom:14px}
-/* ---- garden of good days ---- */
-body.eatdone .donebar{flex-wrap:wrap;row-gap:6px}
+/* ---- good days and badges ---- */
 .donebar small.gm{color:#5f7d48;font-size:12px}
-.gard{flex:1 0 100%;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:7px}
-.gard span{display:flex;gap:2px}.gard svg{width:13px;height:21px;display:block}.gard small{margin:0!important;white-space:nowrap;font-size:10px!important;letter-spacing:.03em!important}
-.gard .new{transform-origin:50% 100%;animation:bloom .9s ease-out 1}
-@keyframes bloom{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:none}}
-@media(prefers-reduced-motion:reduce){.gard .new{animation:none}}
 html body .brand .lg0{display:block!important;width:auto!important;max-width:none!important;margin:0!important;text-align:center!important}html body .brand #greet{text-wrap:balance}
-/* ---- walking home ---- */
-.hscene{margin:14px 0 4px;border:1px solid #1b1a18;background:#fbf8f0}.hscene svg{display:block;width:100%}
-.hscene figcaption{border-top:1px solid #1b1a18;padding:8px 10px;text-align:center;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
-.me.walk{animation:step 1.1s ease-in-out infinite alternate;animation-iteration-count:8}
-@keyframes step{from{transform:rotate(-2deg)}to{transform:rotate(2deg) translateY(-1.5px)}}
-.gard small{text-align:right;line-height:1.5!important}
-@media(prefers-reduced-motion:reduce){.me.walk{animation:none}}
-.bdg{display:flex;justify-content:space-between;border-top:1px solid #1b1a18;padding:12px 12px 0}.bdg div{width:52px;text-align:center}
-.bdg img{display:block;width:52px;height:52px}.bdg b{display:block;font-weight:400;font-size:12px;margin-top:4px}.bdg .off img{filter:grayscale(1);opacity:.28}.bdg .off b{color:var(--mute)}
-.hscene .bdn{margin:0;padding:6px 10px 10px;text-align:center;font-size:11px;color:var(--mute);letter-spacing:.04em}
+.badges{border-top:var(--rule);margin-top:18px;padding-top:14px}.badges .w2top small{font-size:12px;color:var(--mute)}body[data-tab=cal] .badges{display:none}
+.bdg{display:flex;justify-content:space-between;padding-top:12px}.bdg div{width:56px;text-align:center}
+.bdg img{display:block;width:56px;height:56px}.bdg b{display:block;font-weight:400;font-size:12px;margin-top:4px}.bdg .off img{filter:grayscale(1);opacity:.28}.bdg .off b{color:var(--mute)}
+.bdn{margin:8px 0 0;font-size:11px;color:var(--mute);letter-spacing:.04em}
+body.eatdone{padding-bottom:calc(var(--tabh,64px) + 116px)!important}
