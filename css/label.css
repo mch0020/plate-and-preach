@@ -155,3 +155,9 @@ body.eatdone .donebar{display:flex;align-items:center;justify-content:space-betw
 .donebar small{display:block;margin-top:7px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .donebar button{flex:none;padding:0 12px}
 body.eatdone .donebar button{border:0;padding:0 2px;min-width:56px;height:48px;font-size:12px;letter-spacing:.06em;text-decoration:underline;text-underline-offset:4px}
+/* ---- cookie jar ---- */
+.tjar{display:flex;align-items:center;gap:20px;padding:14px 0 16px;border-bottom:var(--rule)}
+.tjar svg{flex:none;width:84px}.tjar b{display:block;font-weight:400;font-size:18px;letter-spacing:.06em;text-transform:uppercase}
+.tjar p{margin:6px 0 8px;font-size:13px;line-height:1.5}.tjar small{font-size:11px;color:var(--mute);letter-spacing:.04em}
+html body #cbar .cbg{grid-template-columns:repeat(4,1fr)!important}
+#cbar .tjar{border-bottom:0;border-top:var(--rule);padding-bottom:12px}
