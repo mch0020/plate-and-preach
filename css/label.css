@@ -181,3 +181,6 @@ html body .brand .lg0{display:block!important;width:auto!important;max-width:non
 @keyframes step{from{transform:rotate(-2deg)}to{transform:rotate(2deg) translateY(-1.5px)}}
 .gard small{text-align:right;line-height:1.5!important}
 @media(prefers-reduced-motion:reduce){.me.walk{animation:none}}
+.bdg{display:flex;justify-content:space-between;border-top:1px solid #1b1a18;padding:12px 12px 0}.bdg div{width:52px;text-align:center}
+.bdg img{display:block;width:52px;height:52px}.bdg b{display:block;font-weight:400;font-size:12px;margin-top:4px}.bdg .off img{filter:grayscale(1);opacity:.28}.bdg .off b{color:var(--mute)}
+.hscene .bdn{margin:0;padding:6px 10px 10px;text-align:center;font-size:11px;color:var(--mute);letter-spacing:.04em}
