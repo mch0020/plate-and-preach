@@ -183,3 +183,4 @@ body[data-tab=today] #badges,body.calmonth #badges{display:none!important}.badge
 .tp.sm b{line-height:1.5}
 /* no add-food bar on Calendar, so no space is kept for it */
 body[data-tab=cal],body[data-tab=cal].eatdone{padding-bottom:calc(var(--tabh,64px) + 8px)!important}
+#topics .kv span small{font-size:10px;color:var(--mute);margin-left:4px;white-space:nowrap}
