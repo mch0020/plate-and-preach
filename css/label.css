@@ -151,8 +151,8 @@ body.eatdone .qpin{display:none!important}
 body.eatdone .donebar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;left:0;right:0;bottom:calc(var(--tabh,64px) - 2px);z-index:40;padding:8px 18px;background:#f1f0eb;border-top:var(--rule)}
 .donebar b{font-weight:400;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
 .donebar button{height:46px;padding:0 16px;border:1px solid #1b1a18;border-radius:0;background:none;color:#1b1a18;font:inherit;font-size:13px;letter-spacing:.08em}
-.donebar .csign{flex:none;width:84px;transform-origin:50% 0;animation:swing 1.6s ease-out 1}
-.csign svg{display:block;width:100%}.csign path{fill:none;stroke:#1b1a18;stroke-width:1.6}.csign circle{fill:#1b1a18}.csign rect{fill:#dd2438}.csign .in{fill:none;stroke:#f1f0eb;stroke-width:1.2}.csign text{fill:#f1f0eb;font-size:17px;letter-spacing:.1em;text-anchor:middle;font-family:inherit}
+.donebar .csign{flex:none;width:106px;transform-origin:50% 0;animation:swing 1.6s ease-out 1}
+.csign svg{display:block;width:100%}
 body.eatdone .donebar b{flex:1;min-width:0;font-size:12.5px;letter-spacing:.06em;line-height:1.35}.donebar b small{display:block;font-size:10.5px;color:var(--mute);margin-top:2px;font-weight:400;letter-spacing:.03em;text-transform:none}
 .donebar button{flex:none;padding:0 12px}
 @keyframes swing{0%{transform:rotate(-9deg)}30%{transform:rotate(6deg)}60%{transform:rotate(-3deg)}100%{transform:none}}
