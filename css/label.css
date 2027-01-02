@@ -173,18 +173,4 @@ html body .brand .lg0{display:block!important;width:auto!important;max-width:non
 .bdg img{display:block;width:56px;height:56px}.bdg b{display:block;font-weight:400;font-size:12px;margin-top:4px}.bdg .off img{filter:grayscale(1);opacity:.28}.bdg .off b{color:var(--mute)}
 .bdn{margin:8px 0 0;font-size:11px;color:var(--mute);letter-spacing:.04em}
 body.eatdone{padding-bottom:calc(var(--tabh,64px) + 88px)!important}
-/* ---- fewer lines: one rule between sections, none inside them ---- */
-html{--rule:1px solid #1b1a18}
-.brand{border-bottom:var(--rule)!important}
-html[data-theme=bapsang] #cbar{border-top:0!important}
-html body #cbar .cb1 .cbl{border-left:0!important}
-html body #cbar .cbg,#cbar .cbg{border-top:0!important;border-bottom:0!important}html body #cbar .cbg span+span{border-left:0!important}
-#cbar .cbbar{margin-bottom:8px!important}#cbar .tjar{border-top:var(--rule)!important;margin-top:8px;padding-top:16px}
-.wtwo{border:0!important;margin-top:4px!important}.wtwo>div{padding:6px 0!important}.wtwo>div+div{border-left:0!important}
-.plist .pli,.plist .pgh,.plist .pli.ped{border:0!important}
-#hab .hgrp,#hab .hg,#hab .hgh,#hab .hrow{border:0!important}
-.asd{border:0!important;gap:6px 0!important}.asd button,.asd button[aria-pressed=true]{border:0!important}
-.wg,.wg>*{border:0!important}
-#topics .kv,.do,#wt .w2foot{border-top:0!important;border-bottom:0!important}
-#wt .w2main>.wavl{margin:14px 0 0!important;color:var(--mute)}#wt .w2main>em{margin:4px 0 0!important;font-size:12px!important;color:var(--ink)!important}
-.clab2{border:0!important}
+#wt .w2main>.wavl{margin:14px 0 0!important;color:var(--mute)}#wt .w2main>em{margin:12px 0 0!important;font-size:12px!important;color:var(--ink)!important}
